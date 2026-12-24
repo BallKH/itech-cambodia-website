@@ -495,6 +495,32 @@ section { padding: 96px 0; }
 }
 .logo-chip:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); border-color: var(--orange-400); }
 
+/* Image variant: real partner logos in uniform tiles */
+.logo-chip--img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 168px;
+  height: 88px;
+  padding: 16px 20px;
+}
+.logo-chip--img img {
+  max-width: 100%;
+  max-height: 44px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform .2s ease;
+}
+.logo-chip--img img.logo-wide { max-height: 34px; }   /* very wide wordmarks */
+.logo-chip--img img.logo-square { max-height: 52px; } /* icon-style marks */
+.logo-chip--img:hover img { transform: scale(1.05); }
+@media (max-width: 600px) {
+  .logo-strip { gap: 10px; }
+  .logo-chip--img { width: calc(50% - 5px); height: 76px; padding: 12px 14px; }
+  .logo-chip--img img { max-height: 38px; }
+}
+
 /* ---------- Service tabs (services page) ---------- */
 .svc-tabs {
   display: flex;
