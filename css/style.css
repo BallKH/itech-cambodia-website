@@ -1371,3 +1371,23 @@ strong, b { font-weight: 700; }
 [data-theme="dark"] .section-tag { color: var(--orange-400); background: rgba(243,106,31,.14); }
 [data-theme="dark"] .chip { color: var(--ink-700); }
 [data-theme="dark"] .icon-tile { background: linear-gradient(135deg, rgba(243,106,31,.2), rgba(110,170,235,.1)); color: var(--orange-400); }
+
+/* Theme toggle pinned to the top-right corner of the window */
+.navbar > .theme-toggle {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.navbar > .theme-toggle:hover { transform: translateY(-50%) rotate(-12deg); }
+/* Where the menu reaches the window edge, leave room for the corner button */
+@media (max-width: 1300px) {
+  .navbar .nav-inner,
+  .navbar.is-scrolled .nav-inner { padding-right: 70px; }
+}
+@media (max-width: 920px) {
+  .navbar > .theme-toggle { right: 12px; width: 38px; height: 38px; }
+  .navbar .nav-inner,
+  .navbar.is-scrolled .nav-inner { padding-right: 58px; }
+}

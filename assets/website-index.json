@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T06:02:22Z",
+  "generatedAt": "2026-12-24T06:26:23Z",
   "pages": [
     {
       "url": "index.html",
@@ -15,7 +15,7 @@
           "anchor": "hero",
           "type": "section",
           "heading": "We turn IT complexity into Digital Yours.",
-          "text": "iTech Cambodia designs, builds, secures and manages the technology that runs your organization — from enterprise networks and data centers to cloud platforms, cybersecurity and custom software — for SMBs, enterprises and government across Cambodia. Talk to a Consultant Explore Services 15+Industries served 25+Technology partners 3Core solution pillars 100%Cambodia-based support Cloud & DC Networking Cybersecurity Software Dev"
+          "text": "iTech Cambodia designs, builds, secures and manages the technology that runs your organization — from enterprise networks and data centers to cloud platforms, cybersecurity and custom software — for SMBs and enterprises across Cambodia. Talk to a Consultant Explore Services 15+Industries served 25+Technology partners 3Core solution pillars 100%Cambodia-based support Cloud & DC Networking Cybersecurity Software Dev"
         },
         {
           "anchor": "services",
@@ -39,7 +39,7 @@
           "anchor": "about",
           "type": "section",
           "heading": "One accountable partner for your entire technology stack",
-          "text": "iTech Cambodia is an IT consulting and systems integration firm. Our certified engineers take projects from assessment and architecture through deployment, migration and day-to-day operations — so infrastructure, cloud, security and applications work together as one platform. We bring hands-on experience across manufacturing, financial services, healthcare, hospitality, construction, education, retail, logistics, F&B, telecommunications and the public sector. More About Us Full-Spectrum IT Solutions"
+          "text": "iTech Cambodia is an IT consulting and systems integration firm. Our certified engineers take projects from assessment and architecture through deployment, migration and day-to-day operations — so infrastructure, cloud, security and applications work together as one platform. We bring hands-on experience across manufacturing, financial services, healthcare, hospitality, construction, education, retail, logistics, F&B and telecommunications. More About Us Full-Spectrum IT Solutions"
         },
         {
           "anchor": "solutions",
@@ -213,7 +213,7 @@
           "anchor": "about",
           "type": "section",
           "heading": "An IT consulting and systems integration partner built for Cambodia",
-          "text": "iTech Cambodia helps small and medium-sized businesses, large enterprises and government organizations plan, build and run technology that supports their goals — reliably, securely and at the right cost. Our consultants and certified engineers cover the full technology stack: enterprise networking, server and storage, virtualization and hyper-converged infrastructure (HCI), cloud computing, microservices architecture, software development, system integration, reporting and analytics, cybersecurity, ELV systems, data center design and managed IT services. Whether you are modernizing legacy infrastructure, implementing enterprise applications, moving to the cloud or strengthening your security"
+          "text": "iTech Cambodia helps small and medium-sized businesses and large enterprises plan, build and run technology that supports their goals — reliably, securely and at the right cost. Our consultants and certified engineers cover the full technology stack: enterprise networking, server and storage, virtualization and hyper-converged infrastructure (HCI), cloud computing, microservices architecture, software development, system integration, reporting and analytics, cybersecurity, ELV systems, data center design and managed IT services. Whether you are modernizing legacy infrastructure, implementing enterprise applications, moving to the cloud or strengthening your security posture, we design high-a"
         },
         {
           "anchor": "vision-mission",
@@ -273,7 +273,7 @@
           "anchor": "industries",
           "type": "section",
           "heading": "Trusted across every major sector in Cambodia",
-          "text": "Manufacturing Financial Services Hospitality Healthcare Construction Education Retail Logistics Transportation Restaurants & Coffee Chains Telecommunications Government Agencies"
+          "text": "Manufacturing Financial Services Hospitality Healthcare Construction Education Retail Logistics Transportation Restaurants & Coffee Chains Telecommunications"
         },
         {
           "anchor": "contact",
