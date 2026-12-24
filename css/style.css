@@ -1100,3 +1100,107 @@ section { padding: 96px 0; }
       var(--cement-900)    240px,
       var(--cement-900)    100%);
 }
+
+/* ==========================================================================
+   Futuristic refinements — layered on the existing design system
+   (same palette, spacing and components; motion respects reduced-motion)
+   ========================================================================== */
+
+/* Cards: a gradient "energy" border lights up on hover, icon tile ignites */
+.card, .pillar-card { position: relative; isolation: isolate; }
+.card::before, .pillar-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--orange-400), rgba(165,163,145,.55) 45%, rgba(165,163,145,0) 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.card:hover::before, .pillar-card:hover::before { opacity: 1; }
+.card .icon-tile, .pillar-card .icon-tile { transition: background .3s ease, color .3s ease, box-shadow .3s ease, transform .3s ease; }
+.card:hover .icon-tile, .pillar-card:hover .icon-tile {
+  background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(232,87,15,.28);
+  transform: translateY(-2px);
+}
+
+/* Solution cards are links: keep text colors, add a sliding arrow cue */
+.solution-card { display: block; color: inherit; }
+.solution-card h3 { font-size: 18.5px; margin-bottom: 8px; }
+.solution-card p { font-size: 14.5px; color: var(--ink-500); margin: 0; }
+.solution-card::after {
+  content: "→";
+  position: absolute;
+  top: 30px; right: 28px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--orange-500);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.solution-card:hover::after { opacity: 1; transform: translateX(0); }
+.solution-card:focus-visible { outline: 2px solid var(--orange-500); outline-offset: 3px; }
+
+/* Delivery lifecycle: connected steps with glowing nodes */
+.lifecycle { position: relative; }
+.lifecycle .process-step { z-index: 1; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.lifecycle .process-step:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--orange-400); }
+.lifecycle .process-step h4 { font-size: 16px; }
+.lifecycle .process-step p { font-size: 13px; }
+.process-step .num { box-shadow: 0 0 0 6px rgba(243,106,31,.12), 0 8px 18px rgba(232,87,15,.25); }
+@media (min-width: 901px) {
+  .lifecycle::before {
+    content: "";
+    position: absolute;
+    left: 10%; right: 10%;
+    top: 43px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(243,106,31,0), var(--orange-400) 15%, var(--cement) 50%, var(--orange-400) 85%, rgba(243,106,31,0));
+    opacity: .55;
+    z-index: 0;
+  }
+}
+
+/* Hero stats: soft white-to-orange gradient numerals */
+.hero-stat b {
+  background: linear-gradient(180deg, #ffffff 30%, #ffc49e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary buttons: light sweep on hover */
+.btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.38), rgba(255,255,255,0));
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+  pointer-events: none;
+}
+.btn-primary:hover::after { left: 120%; }
+
+/* Section tags: the orange dot gently pulses like a status light */
+.section-tag::before { box-shadow: 0 0 0 0 rgba(243,106,31,.45); animation: itech-pulse 2.4s ease-out infinite; }
+@keyframes itech-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(243,106,31,.45); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(243,106,31,0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-tag::before { animation: none; }
+  .btn-primary::after { display: none; }
+  .card, .pillar-card, .lifecycle .process-step, .card .icon-tile, .pillar-card .icon-tile { transition: none; }
+}

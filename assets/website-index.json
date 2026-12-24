@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-15T09:12:02Z",
+  "generatedAt": "2026-12-24T05:03:55Z",
   "pages": [
     {
       "url": "index.html",
@@ -9,73 +9,169 @@
           "anchor": null,
           "type": "meta",
           "heading": "",
-          "text": "iTech Cambodia is a specialized IT consulting firm delivering IT infrastructure, data center & cloud, and digital transformation solutions for businesses across Cambodia."
+          "text": "iTech Cambodia designs, secures and manages enterprise IT: networking, cybersecurity, data center, cloud, Microsoft 365, ERP, software, BI & AI and managed IT services for organizations across Cambodia."
         },
         {
           "anchor": "hero",
           "type": "section",
           "heading": "We turn IT complexity into Digital Yours.",
-          "text": "iTech Cambodia designs, deploys and manages secure, scalable IT infrastructure, cloud, and digital solutions for SMBs, enterprises, and government organizations across Cambodia. Talk to a Consultant Explore Services 15+Industries served 25+Technology partners 3Core solution pillars 100%Cambodia-based support Also covering CCTV & Access Backup & DR ERP System AI Solution Business Intelligence SIEM Solution Cloud & DC Networking Cybersecurity Software Dev"
+          "text": "iTech Cambodia designs, builds, secures and manages the technology that runs your organization — from enterprise networks and data centers to cloud platforms, cybersecurity and custom software — for SMBs, enterprises and government across Cambodia. Talk to a Consultant Explore Services 15+Industries served 25+Technology partners 3Core solution pillars 100%Cambodia-based support Also covering Managed IT Services Microsoft 365 Backup & DR ERP & CRM AI & Automation Business Intelligence SIEM CCTV & Access Control Cloud & DC Networking Cybersecurity Software Dev"
         },
         {
           "anchor": "services",
           "type": "card",
           "heading": "IT Infrastructure",
-          "text": "Enterprise networking, SD-WAN, routing & switching, wireless, firewall, VPN, ELV, CCTV and access control."
+          "text": "Resilient networks and secure connectivity — LAN/WAN, SD-WAN, Wi-Fi, firewalls, VPN, ELV, CCTV and access control."
         },
         {
           "anchor": "services",
           "type": "card",
           "heading": "Data Center & Cloud",
-          "text": "Servers, HCI, virtualization, storage, Microsoft Azure/365, AWS, DigitalOcean, Google Workspace, backup & DR."
+          "text": "High-availability compute and storage, virtualization and HCI, hybrid cloud on Azure and AWS, and proven backup & DR."
         },
         {
           "anchor": "services",
           "type": "card",
           "heading": "Digital Solutions",
-          "text": "Software development, ERP, CRM, AI solutions, system integration, SaaS, business intelligence & cybersecurity. About iTech Cambodia"
+          "text": "Custom software, ERP and CRM, system integration, business intelligence and AI that modernize how you operate. About iTech Cambodia"
         },
         {
           "anchor": "about",
           "type": "section",
-          "heading": "A specialized IT consulting & implementation partner",
-          "text": "We deliver end-to-end technology services — enterprise networking, server & storage, virtualization, HCI, cloud computing, software development, system integration, business analytics, cybersecurity, managed IT services, ELV systems and modern data center design — for SMBs, large enterprises and government organizations across Cambodia. Our industry experience spans manufacturing, financial services, hospitality, healthcare, construction, education, retail, logistics, transportation, F&B, telecommunications and government agencies. More About Us Why iTech Cambodia"
+          "heading": "One accountable partner for your entire technology stack",
+          "text": "iTech Cambodia is an IT consulting and systems integration firm. Our certified engineers take projects from assessment and architecture through deployment, migration and day-to-day operations — so infrastructure, cloud, security and applications work together as one platform. We bring hands-on experience across manufacturing, financial services, healthcare, hospitality, construction, education, retail, logistics, F&B, telecommunications and the public sector. More About Us Full-Spectrum IT Solutions"
+        },
+        {
+          "anchor": "solutions",
+          "type": "section",
+          "heading": "Every layer of your IT, engineered to work together",
+          "text": "From the network edge to the boardroom dashboard — design, implementation and ongoing management under one roof."
+        },
+        {
+          "anchor": "solutions",
+          "type": "card",
+          "heading": "Network & Connectivity",
+          "text": "Enterprise LAN/WAN, SD-WAN, routing & switching and high-density Wi-Fi engineered for speed, resilience and growth."
+        },
+        {
+          "anchor": "solutions",
+          "type": "card",
+          "heading": "Cybersecurity",
+          "text": "Next-generation firewalls, secure remote access, endpoint protection and SIEM monitoring to defend users, data and applications."
+        },
+        {
+          "anchor": "solutions",
+          "type": "card",
+          "heading": "Data Center & Compute",
+          "text": "Servers, storage, virtualization and hyper-converged infrastructure designed for performance and high availability."
+        },
+        {
+          "anchor": "solutions",
+          "type": "card",
+          "heading": "Cloud & Modern Workplace",
+          "text": "Microsoft Azure, AWS and DigitalOcean, plus Microsoft 365 and Google Workspace — migrated, secured and managed."
+        },
+        {
+          "anchor": "solutions",
+          "type": "card",
+          "heading": "Business Applications",
+          "text": "ERP and CRM, including Microsoft Dynamics 365 Business Central, implemented around the way your teams actually work."
+        },
+        {
+          "anchor": "solutions",
+          "type": "card",
+          "heading": "Software & Integration",
+          "text": "Custom software, SaaS and system integration that connect your applications and automate manual workflows."
+        },
+        {
+          "anchor": "solutions",
+          "type": "card",
+          "heading": "Data, BI & AI",
+          "text": "Business intelligence, reporting and practical AI solutions that turn operational data into confident decisions."
+        },
+        {
+          "anchor": "solutions",
+          "type": "card",
+          "heading": "Managed IT Services",
+          "text": "Proactive monitoring, maintenance, patching, backup & disaster recovery and responsive local support for your systems."
+        },
+        {
+          "anchor": "solutions",
+          "type": "card",
+          "heading": "Physical Security & ELV",
+          "text": "CCTV surveillance, access control and ELV systems integrated with your network and security operations. How We Work"
+        },
+        {
+          "anchor": "how-we-work",
+          "type": "section",
+          "heading": "A proven delivery lifecycle",
+          "text": "A clear, repeatable method that keeps every project secure, on schedule and aligned with your business goals. 1"
+        },
+        {
+          "anchor": "how-we-work",
+          "type": "section",
+          "heading": "Assess",
+          "text": "Audit your current environment, risks and objectives 2"
+        },
+        {
+          "anchor": "how-we-work",
+          "type": "section",
+          "heading": "Design",
+          "text": "Architect a secure, scalable, right-sized solution 3"
+        },
+        {
+          "anchor": "how-we-work",
+          "type": "section",
+          "heading": "Deploy",
+          "text": "Implement and migrate with minimal disruption 4"
+        },
+        {
+          "anchor": "how-we-work",
+          "type": "section",
+          "heading": "Manage",
+          "text": "Monitor, maintain and support day to day 5"
+        },
+        {
+          "anchor": "how-we-work",
+          "type": "section",
+          "heading": "Optimize",
+          "text": "Review, improve and plan your next step Why iTech Cambodia"
         },
         {
           "anchor": "why-itech",
           "type": "section",
           "heading": "Reliable technology, delivered with a customer-first approach",
-          "text": "Innovative, secure and scalable solutions — backed by certified engineers who understand your business."
+          "text": "Secure, scalable solutions from certified engineers who understand both the technology and your business."
         },
         {
           "anchor": "why-itech",
           "type": "card",
           "heading": "Secure by Design",
-          "text": "High-availability, secure environments aligned to your compliance and business objectives."
+          "text": "Security, redundancy and compliance are built into every design — never bolted on afterwards."
         },
         {
           "anchor": "why-itech",
           "type": "card",
           "heading": "Certified Engineers",
-          "text": "Experienced consultants and certified engineers across networking, cloud, and software."
+          "text": "Certified consultants and engineers across networking, cloud, cybersecurity and software — one accountable team."
         },
         {
           "anchor": "why-itech",
           "type": "card",
           "heading": "Long-Term Partnership",
-          "text": "Managed services and ongoing support that scale with your growth, not just a one-time project. Trusted Ecosystem"
+          "text": "From first assessment to daily operations, we stay with you as your systems and business grow. Trusted Ecosystem"
         },
         {
           "anchor": "partners",
           "type": "section",
           "heading": "Backed by world-class technology partners",
-          "text": "Cisco Microsoft Dell EMC Fortinet HIKVISION Dahua HP VMware MikroTik Kaspersky View All Partners"
+          "text": "View All Partners"
         },
         {
           "anchor": "contact",
           "type": "section",
-          "heading": "Ready to modernize your IT infrastructure?",
-          "text": "Let's discuss your project — from network design to cloud migration and custom software. Get a Free Consultation sales@itechcambodia.com iTech CambodiaDigital Yours Your Trusted IT Infrastructure & Digital Transformation Partner across Cambodia."
+          "heading": "Ready to build a secure, future-ready IT foundation?",
+          "text": "Talk to our consultants about your network, cloud, security or software goals — and leave with a clear, practical roadmap. Get a Free Consultation sales@itechcambodia.com iTech CambodiaDigital Yours Your Trusted IT Infrastructure & Digital Transformation Partner across Cambodia."
         },
         {
           "anchor": null,
@@ -87,7 +183,7 @@
           "anchor": null,
           "type": "section",
           "heading": "Solutions",
-          "text": "IT Infrastructure Data Center & Cloud Digital Solutions Get a Quote"
+          "text": "IT Infrastructure Data Center & Cloud Digital Solutions Managed Services Get a Quote"
         },
         {
           "anchor": null,
@@ -105,19 +201,19 @@
           "anchor": null,
           "type": "meta",
           "heading": "",
-          "text": "iTech Cambodia is a specialized IT consulting firm and technology implementation partner delivering IT infrastructure and digital transformation solutions across Cambodia."
+          "text": "About iTech Cambodia — an IT consulting and systems integration firm whose certified engineers design, secure and manage infrastructure, cloud and digital solutions across Cambodia."
         },
         {
           "anchor": null,
           "type": "section",
           "heading": "Who is iTech Cambodia?",
-          "text": "Your Trusted IT Infrastructure & Digital Transformation Partner — helping organizations across Cambodia modernize, secure, and scale their technology. Who We Are"
+          "text": "Your trusted IT infrastructure and digital transformation partner — helping organizations across Cambodia modernize, secure and scale their technology with confidence. Who We Are"
         },
         {
           "anchor": "about",
           "type": "section",
-          "heading": "A specialized IT consulting firm and technology implementation partner",
-          "text": "iTech Cambodia is a specialized IT consulting firm and technology implementation partner delivering comprehensive IT infrastructure and digital transformation solutions for small and medium-sized businesses (SMBs), large enterprises, and government organizations across Cambodia. Our team of experienced consultants and certified engineers provides end-to-end technology services, including enterprise network infrastructure, server and storage solutions, virtualization, hyper-converged infrastructure (HCI), cloud computing, microservices architecture, software development, system integration, reporting and business analytics, cybersecurity, managed IT services, ELV systems, and modern data cent"
+          "heading": "An IT consulting and systems integration partner built for Cambodia",
+          "text": "iTech Cambodia helps small and medium-sized businesses, large enterprises and government organizations plan, build and run technology that supports their goals — reliably, securely and at the right cost. Our consultants and certified engineers cover the full technology stack: enterprise networking, server and storage, virtualization and hyper-converged infrastructure (HCI), cloud computing, microservices architecture, software development, system integration, reporting and analytics, cybersecurity, ELV systems, data center design and managed IT services. Whether you are modernizing legacy infrastructure, implementing enterprise applications, moving to the cloud or strengthening your security"
         },
         {
           "anchor": "vision-mission",
@@ -129,19 +225,19 @@
           "anchor": "vision-mission",
           "type": "card",
           "heading": "Vision",
-          "text": "To empower businesses with innovative, secure, and scalable technology solutions that accelerate digital transformation and sustainable growth."
+          "text": "To be Cambodia's most trusted technology partner — empowering organizations with innovative, secure and scalable solutions that accelerate digital transformation and sustainable growth."
         },
         {
           "anchor": "vision-mission",
           "type": "card",
           "heading": "Mission",
-          "text": "To provide world-class IT consulting, infrastructure, cybersecurity, cloud, software, and managed services that enable organizations to achieve operational excellence."
+          "text": "To deliver world-class IT consulting, infrastructure, cybersecurity, cloud, software and managed services that help our clients achieve operational excellence."
         },
         {
           "anchor": "vision-mission",
           "type": "card",
-          "heading": "Core Value",
-          "text": "We are committed to delivering innovative, secure, and reliable technology solutions with integrity, excellence, and a customer-first approach. What Sets Us Apart"
+          "heading": "Core Values",
+          "text": "Integrity, excellence and a customer-first mindset — delivering innovative, secure and reliable technology we would trust with our own business. What Sets Us Apart"
         },
         {
           "anchor": "why-choose-us",
@@ -153,13 +249,13 @@
           "anchor": "why-choose-us",
           "type": "card",
           "heading": "End-to-End Expertise",
-          "text": "From network design to cloud migration and custom software — one partner for your entire technology stack."
+          "text": "From network design and cloud migration to custom software and managed support — one accountable partner for your entire technology stack."
         },
         {
           "anchor": "why-choose-us",
           "type": "card",
           "heading": "Secure & High-Availability",
-          "text": "Designed and managed to align with compliance requirements and business continuity objectives."
+          "text": "Architectures built for resilience and business continuity, aligned with your security and compliance requirements."
         },
         {
           "anchor": "why-choose-us",
@@ -171,7 +267,7 @@
           "anchor": "why-choose-us",
           "type": "card",
           "heading": "Customer-First Approach",
-          "text": "Long-term partnership and managed support that scales with your growth — not a one-time project. Industries We Serve"
+          "text": "Transparent advice, clear communication and long-term support that scales with your growth — not a one-off project. Industries We Serve"
         },
         {
           "anchor": "industries",
@@ -183,7 +279,7 @@
           "anchor": "contact",
           "type": "section",
           "heading": "Let's build your digital transformation roadmap",
-          "text": "Speak with our consultants about your infrastructure, cloud, or software goals. Contact Us View Our Services iTech CambodiaDigital Yours Your Trusted IT Infrastructure & Digital Transformation Partner across Cambodia."
+          "text": "Speak with our consultants about your infrastructure, cloud, security or software goals. Contact Us View Our Services iTech CambodiaDigital Yours Your Trusted IT Infrastructure & Digital Transformation Partner across Cambodia."
         },
         {
           "anchor": null,
@@ -195,7 +291,7 @@
           "anchor": null,
           "type": "section",
           "heading": "Solutions",
-          "text": "IT Infrastructure Data Center & Cloud Digital Solutions Get a Quote"
+          "text": "IT Infrastructure Data Center & Cloud Digital Solutions Managed Services Get a Quote"
         },
         {
           "anchor": null,
@@ -213,31 +309,31 @@
           "anchor": null,
           "type": "meta",
           "heading": "",
-          "text": "IT Infrastructure, Data Center & Cloud, and Digital Solutions — enterprise networking, cybersecurity, cloud, software development, ERP, CRM, AI and more."
+          "text": "IT infrastructure, data center & cloud, digital solutions and managed IT services — networking, cybersecurity, Microsoft 365, Azure, AWS, ERP, CRM, software, BI and AI in Cambodia."
         },
         {
           "anchor": "services",
           "type": "section",
           "heading": "End-to-end technology services",
-          "text": "Three solution pillars covering IT infrastructure, data center & cloud, and digital solutions — designed, deployed and managed by certified engineers. 1IT Infrastructure 2Data Center & Cloud 3Digital Solutions"
+          "text": "Four integrated practices — IT infrastructure, data center & cloud, digital solutions and managed services — designed, delivered and supported by certified engineers. 1IT Infrastructure 2Data Center & Cloud 3Digital Solutions 4Managed Services"
         },
         {
           "anchor": "it-infrastructure",
           "type": "service",
           "heading": "IT Infrastructure",
-          "text": "Enterprise networking, security, and physical infrastructure built for reliability and scale. Enterprise Networking Data Centre SD-WAN Routing & Switching Wireless Firewall VPN ELV CCTV Access Control"
+          "text": "The secure, resilient foundation everything else runs on — networks, perimeter security and physical infrastructure engineered for uptime and scale. Enterprise LAN & WAN Design SD-WAN Routing & Switching Enterprise Wi-Fi Next-Generation Firewall Secure VPN & Remote Access Data Center Networking ELV & Structured Systems CCTV Surveillance Access Control & Time Attendance"
         },
         {
           "anchor": "data-cloud",
           "type": "service",
           "heading": "Data Center & Cloud",
-          "text": "Servers, virtualization, storage and cloud platforms — from on-premise to hybrid and multi-cloud. Server Virtualization Storage Microsoft Azure Microsoft 365 AWS DigitalOcean Google Workspace Business Central Backup & DR"
+          "text": "High-performance compute, storage and cloud platforms — on-premises, hybrid or multi-cloud — with the protection to keep your business running. Servers & Compute Virtualization & HCI Enterprise Storage Microsoft Azure Microsoft 365 Amazon Web Services (AWS) DigitalOcean Google Workspace Dynamics 365 Business Central Backup & Disaster Recovery"
         },
         {
           "anchor": "digital-solutions",
           "type": "service",
           "heading": "Digital Solutions",
-          "text": "Software, enterprise applications, AI and security services that drive digital transformation. Software Development ERP System CRM System AI Solution System Integration SaaS Business Intelligence Cyber Security SIEM Solution IT Consultant"
+          "text": "Applications, data and security services that digitize processes, connect systems and turn information into a competitive advantage. Custom Software Development ERP Systems CRM Systems AI & Automation System Integration & APIs SaaS Solutions Business Intelligence & Reporting Cybersecurity Services SIEM & Security Monitoring IT Consulting & Advisory"
         },
         {
           "anchor": "digital-solutions",
@@ -279,37 +375,43 @@
           "anchor": "digital-solutions",
           "type": "service",
           "heading": "Maintenance",
-          "text": "Support & iterate Platforms We Work With"
+          "text": "Support & iterate"
+        },
+        {
+          "anchor": "managed-services",
+          "type": "service",
+          "heading": "Managed Services",
+          "text": "Ongoing care for the systems you rely on — proactive monitoring, maintenance and responsive local support, so your team can focus on the business. IT Helpdesk & End-User Support Proactive Monitoring & Alerting Patch & Update Management Backup Monitoring & Restore Testing Network & Firewall Management Server & Cloud Administration Preventive Maintenance IT Asset & License Management Vendor Coordination IT Outsourcing Platforms We Work With"
         },
         {
           "anchor": "platforms",
           "type": "section",
           "heading": "Microsoft 365, Google Workspace & Microsoft Dynamics 365",
-          "text": "Certified to design, migrate and manage your productivity, collaboration and ERP platforms."
+          "text": "We design, migrate, secure and manage the productivity, collaboration and ERP platforms your people use every day."
         },
         {
           "anchor": "platforms",
           "type": "card",
           "heading": "Microsoft 365",
-          "text": "Teams, Exchange, SharePoint, OneDrive, Word, Excel and the full productivity suite — deployed and managed securely."
+          "text": "Teams, Exchange Online, SharePoint and OneDrive — deployed with identity, security and compliance configured properly from day one."
         },
         {
           "anchor": "platforms",
           "type": "card",
           "heading": "Google Workspace",
-          "text": "Gmail, Drive, Docs, Meet, Calendar and Chat — collaborative cloud tools for modern teams."
+          "text": "Gmail, Drive, Docs, Meet and Calendar — migrated smoothly and administered so your teams can collaborate anywhere."
         },
         {
           "anchor": "platforms",
           "type": "card",
           "heading": "Microsoft Dynamics 365",
-          "text": "Financial, project, operations, supply chain, sales & service management, and reporting & analytics in one ERP."
+          "text": "Finance, projects, operations, supply chain, sales and service — unified in one ERP with real-time reporting and analytics."
         },
         {
           "anchor": "consultation-cta",
           "type": "section",
           "heading": "Not sure which solution fits your business?",
-          "text": "Our consultants will assess your environment and recommend the right roadmap. Request a Consultation iTech CambodiaDigital Yours Your Trusted IT Infrastructure & Digital Transformation Partner across Cambodia."
+          "text": "Our consultants will assess your current environment and recommend a practical, prioritized roadmap. Request a Consultation iTech CambodiaDigital Yours Your Trusted IT Infrastructure & Digital Transformation Partner across Cambodia."
         },
         {
           "anchor": null,
@@ -321,7 +423,7 @@
           "anchor": null,
           "type": "section",
           "heading": "Solutions",
-          "text": "IT Infrastructure Data Center & Cloud Digital Solutions Get a Quote"
+          "text": "IT Infrastructure Data Center & Cloud Digital Solutions Managed Services Get a Quote"
         },
         {
           "anchor": null,
@@ -339,31 +441,31 @@
           "anchor": null,
           "type": "meta",
           "heading": "",
-          "text": "iTech Cambodia partners with leading global technology brands including Cisco, Microsoft, Dell EMC, Fortinet, HIKVISION, HP, VMware and more."
+          "text": "iTech Cambodia works with 30 leading technology brands including Cisco, Microsoft, Dell EMC, Fortinet, Hikvision, HP, VMware, Synology, Kaspersky and APC."
         },
         {
           "anchor": "partners",
           "type": "section",
           "heading": "A trusted ecosystem of global technology brands",
-          "text": "We partner with industry-leading vendors to deliver best-fit, vendor-neutral solutions across networking, security, data center, cloud and business applications. Networking & Security"
+          "text": "We work with industry-leading vendors to recommend best-fit, vendor-neutral solutions across networking, security, data center, cloud, business applications and facilities. Networking & Security"
         },
         {
           "anchor": "partners-networking",
           "type": "section",
           "heading": "Enterprise networking, firewall & surveillance",
-          "text": "Cisco Fortinet MikroTik Ubiquiti Networks HIKVISION Dahua Technology Bosch ZKTeco Suprema Zycoo CommScope Keystone Cable Data Center, Cloud & Software"
+          "text": "Data Center, Cloud & Software"
         },
         {
           "anchor": "partners-datacenter",
           "type": "section",
           "heading": "Infrastructure, productivity & business platforms",
-          "text": "Microsoft Dell EMC HP VMware Synology Trend Micro Kaspersky Adobe Intuit QuickBooks Grandstream Jabra ClickShare Facilities & Physical Infrastructure"
+          "text": "Facilities & Physical Infrastructure"
         },
         {
           "anchor": "partners-facilities",
           "type": "section",
           "heading": "Power, cooling & safety systems",
-          "text": "Panasonic Daikin APC Schneider Electric Kidde LiOA"
+          "text": ""
         },
         {
           "anchor": "become-partner",
@@ -381,7 +483,7 @@
           "anchor": null,
           "type": "section",
           "heading": "Solutions",
-          "text": "IT Infrastructure Data Center & Cloud Digital Solutions Get a Quote"
+          "text": "IT Infrastructure Data Center & Cloud Digital Solutions Managed Services Get a Quote"
         },
         {
           "anchor": null,
@@ -399,13 +501,13 @@
           "anchor": null,
           "type": "meta",
           "heading": "",
-          "text": "Organizations across jewelry, logistics, healthcare, automotive and garment industries trust iTech Cambodia for their IT infrastructure and digital transformation."
+          "text": "Organizations in jewelry, logistics, healthcare, automotive and garment manufacturing trust iTech Cambodia to design, secure and support their IT."
         },
         {
           "anchor": "customers",
           "type": "section",
           "heading": "Organizations that trust iTech Cambodia",
-          "text": "From jewelry and logistics to healthcare, automotive and garment manufacturing — we support businesses across Cambodia's most active industries."
+          "text": "From jewelry and express logistics to healthcare, automotive and garment manufacturing — leading Cambodian businesses rely on us to keep their technology secure, available and ready to grow."
         },
         {
           "anchor": "customers-grid",
@@ -447,7 +549,7 @@
           "anchor": "customers-thanks",
           "type": "section",
           "heading": "Thank you for trusting iTech Cambodia with your technology journey",
-          "text": "We look forward to building long-term partnerships with more organizations across Cambodia. Become Our Next Success Story iTech CambodiaDigital Yours Your Trusted IT Infrastructure & Digital Transformation Partner across Cambodia."
+          "text": "Every engagement is a long-term partnership. We look forward to helping more organizations across Cambodia build secure, future-ready IT. Become Our Next Success Story iTech CambodiaDigital Yours Your Trusted IT Infrastructure & Digital Transformation Partner across Cambodia."
         },
         {
           "anchor": null,
@@ -459,7 +561,7 @@
           "anchor": null,
           "type": "section",
           "heading": "Solutions",
-          "text": "IT Infrastructure Data Center & Cloud Digital Solutions Get a Quote"
+          "text": "IT Infrastructure Data Center & Cloud Digital Solutions Managed Services Get a Quote"
         },
         {
           "anchor": null,
@@ -477,13 +579,13 @@
           "anchor": null,
           "type": "meta",
           "heading": "",
-          "text": "Get in touch with iTech Cambodia — Head Office in Phnom Penh. Call (+855) 93 22 77 46 or email sales@itechcambodia.com."
+          "text": "Contact iTech Cambodia in Phnom Penh for a free IT consultation — call (+855) 93 22 77 46 or email sales@itechcambodia.com."
         },
         {
           "anchor": "contact",
           "type": "section",
           "heading": "Let's talk about your next IT project",
-          "text": "Reach out for a free consultation — our team typically responds within one business day."
+          "text": "Request a free consultation — tell us where you are today and where you want to be. Our team typically responds within one business day."
         },
         {
           "anchor": "contact-info",
@@ -519,7 +621,7 @@
           "anchor": "contact-info",
           "type": "card",
           "heading": "Send us a message",
-          "text": "Tell us about your project and we'll get back to you shortly. Thanks! Your message has been sent — we'll be in touch soon. Full Name Company Email Phone Service of Interest IT Infrastructure Data Center & Cloud Digital Solutions Managed Services Other Message Send Message By submitting, you agree to be contacted by iTech Cambodia regarding your inquiry. iTech CambodiaDigital Yours Your Trusted IT Infrastructure & Digital Transformation Partner across Cambodia."
+          "text": "Share a few details about your project and a consultant will get back to you shortly. Thanks! Your message has been sent — we'll be in touch soon. Full Name Company Email Phone Service of Interest Network & IT Infrastructure Cybersecurity Data Center & Servers Cloud, Microsoft 365 & Google Workspace ERP / CRM & Business Applications Software Development & Integration Business Intelligence & AI CCTV, Access Control & ELV Managed IT Services & Support Other Message Send Message By submitting, you agree to be contacted by iTech Cambodia regarding your inquiry. iTech CambodiaDigital Yours Your Trusted IT Infrastructure & Digital Transformation Partner across Cambodia."
         },
         {
           "anchor": null,
@@ -531,7 +633,7 @@
           "anchor": null,
           "type": "section",
           "heading": "Solutions",
-          "text": "IT Infrastructure Data Center & Cloud Digital Solutions Get a Quote"
+          "text": "IT Infrastructure Data Center & Cloud Digital Solutions Managed Services Get a Quote"
         },
         {
           "anchor": null,

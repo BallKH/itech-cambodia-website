@@ -186,7 +186,7 @@ export const CONFIG = {
   pageMessages: {
     home: "Welcome to iTech Cambodia! I'm your guide. Use the menu to explore, or ask me anything.",
     about: "This is About Us — who we are, our vision, and the certified team behind iTech Cambodia.",
-    services: "Here are our services — IT infrastructure, data center and cloud, and digital solutions.",
+    services: "Here are our services — IT infrastructure, data center and cloud, digital solutions, and managed IT services.",
     partners: "These are our technology partners — world-class brands we design and deliver with.",
     customers: "Meet some of the leading Cambodian businesses that trust iTech Cambodia.",
     contact: "Let's talk! Send us a message or call — our team will get back to you quickly.",
