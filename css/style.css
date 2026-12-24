@@ -15,6 +15,10 @@
      washed lightly toward warm olive-grey cement (#A5A391). The --cream-*
      names are kept so every existing rule picks the new colors up. */
   --cement: #a5a391;
+  /* Dark cement (deepened #A5A391) for the top banners, keeps white text readable */
+  --cement-900: #34332c;
+  --cement-800: #444339;
+  --cement-700: #5a584c;
   --cream-100: #e6e5de;
   --cream-50: #f2f2f2;
   --ink-900: #14171f;
@@ -311,7 +315,7 @@ section { padding: 96px 0; }
   padding-top: calc(var(--nav-h) + 88px);
   padding-bottom: 100px;
   background: radial-gradient(1100px 520px at 82% -10%, rgba(243,106,31,.16), transparent 60%),
-              linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 62%, var(--navy-700) 100%);
+              linear-gradient(180deg, var(--cement-900) 0%, var(--cement-800) 62%, var(--cement-700) 100%);
   color: rgba(255,255,255,.88);
   overflow: hidden;
 }
@@ -384,7 +388,7 @@ section { padding: 96px 0; }
 .hero-core {
   position: absolute; inset: 18%;
   border-radius: 50%;
-  background: linear-gradient(140deg, rgba(243,106,31,.9), rgba(14,31,61,.4));
+  background: linear-gradient(140deg, rgba(243,106,31,.9), rgba(52,51,44,.45));
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 30px 80px rgba(243,106,31,.35), inset 0 0 60px rgba(255,255,255,.08);
 }
@@ -458,7 +462,7 @@ section { padding: 96px 0; }
   position: relative;
   padding: calc(var(--nav-h) + 70px) 0 76px;
   background: radial-gradient(900px 420px at 85% -20%, rgba(243,106,31,.18), transparent 60%),
-              linear-gradient(160deg, var(--navy-900), var(--navy-700));
+              linear-gradient(160deg, var(--cement-900), var(--cement-700));
   color: rgba(255,255,255,.85);
   overflow: hidden;
 }
@@ -967,7 +971,7 @@ section { padding: 96px 0; }
       floating frosted-navy "island" with an orange scroll-progress line. */
 .navbar,
 .navbar.is-scrolled {
-  background: linear-gradient(180deg, rgba(14,31,61,.55), rgba(14,31,61,0));
+  background: linear-gradient(180deg, rgba(52,51,44,.55), rgba(52,51,44,0));
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   border-color: transparent;
