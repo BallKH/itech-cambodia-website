@@ -72,7 +72,7 @@ export function createAnimator(rig, wrappers) {
   }
 
   function shieldFlash() {
-    if (!materials) return; // no-op on a future GLB rig without matching material refs
+    if (!materials?.shell) return; // no-op on rigs without these material refs (e.g. the auto-rig)
     const { shell, shellShadow } = materials;
     gsap
       .timeline()
@@ -183,7 +183,9 @@ export function createAnimator(rig, wrappers) {
     withBusy((done) => {
       audio.click();
       const tl = gsap.timeline({ onComplete: done });
-      tl.add(armGesture(side, { upperX: -150 * DEG, foreX: -10 * DEG }, 0.4));
+      // Raised out to the side and up: a forward-up raise would cross in
+      // front of the mascot's large head.
+      tl.add(armGesture(side, { upperZ: (side === "L" ? -1 : 1) * 150 * DEG, foreX: -15 * DEG }, 0.4));
       tl.to({}, { duration: 0.9 });
       tl.add(armRest(side, 0.4));
     });

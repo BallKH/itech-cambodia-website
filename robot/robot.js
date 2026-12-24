@@ -29,6 +29,7 @@ import {
 } from "./robot-rig.js";
 import * as THREE from "./vendor/three.module.min.js";
 import { OrbitControls } from "./vendor/OrbitControls.js";
+import { loadAutoRiggedGlb } from "./robot-autorig.js";
 
 /** True on Data Saver / 2G — skip the ~5MB static-glb mascot for the lightweight PNG instead. */
 function isDataSaverConnection() {
@@ -128,15 +129,25 @@ async function loadPreferredRig() {
           "A valid export just needs every bone named in config.js#BONE_NAMES present in the scene graph."
       );
     }
-  } else if (CONFIG.model.type === "static-glb") {
+  } else if (CONFIG.model.type === "auto-rig" || CONFIG.model.type === "static-glb") {
     if (isDataSaverConnection()) {
       console.info(
         `[iTech Robot] Data-saver / slow connection detected — skipping the ${CONFIG.model.staticGlbUrl} download and using the PNG mascot instead.`
       );
     } else {
+      const glbUrl = `${CONFIG.model.staticGlbUrl}?v=${CONFIG.model.staticGlbVersion || 1}`;
+      // Real skeleton built at runtime so per-bone gestures work on the art;
+      // any failure drops back to the whole-body (static) mascot below.
+      if (CONFIG.model.type === "auto-rig") {
+        try {
+          return { rig: await loadAutoRiggedGlb(THREE, glbUrl, { restYawDeg: CONFIG.model.restYawDeg }), source: "auto-rig" };
+        } catch (err) {
+          console.warn(`[iTech Robot] Auto-rig failed (${err.message}) — using the static mascot instead.`);
+        }
+      }
       try {
         return {
-          rig: await loadStaticGlbRig(THREE, `${CONFIG.model.staticGlbUrl}?v=${CONFIG.model.staticGlbVersion || 1}`, {
+          rig: await loadStaticGlbRig(THREE, glbUrl, {
             restYawDeg: CONFIG.model.restYawDeg,
           }),
           source: "static-glb",
@@ -299,10 +310,15 @@ async function boot() {
     rig = nextRig;
     // Portrait canvas: fit the model's height and its widest horizontal
     // extent (so it never clips while being orbited) with jump headroom.
-    const dist = frameDistance(rig.boundingSize, CONFIG.camera.fovDeg, 1 / CONFIG.size.aspect);
-    camera.position.set(0, 0, dist);
-    camera.lookAt(0, 0, 0);
-    controls.target.set(0, 0, 0);
+    // Extra room above the head so jumps / celebrations (which lift the
+    // whole rig) never get clipped by the top of the canvas.
+    const headroom = rig.boundingSize.y * 0.16;
+    const framed = rig.boundingSize.clone();
+    framed.y += headroom;
+    const dist = frameDistance(framed, CONFIG.camera.fovDeg, 1 / CONFIG.size.aspect);
+    camera.position.set(0, headroom / 2, dist);
+    camera.lookAt(0, headroom / 2, 0);
+    controls.target.set(0, headroom / 2, 0);
     // Floor kept close to the default framing distance — the earlier 0.55x
     // let visitors dolly in far enough to turn the mascot into a distorted,
     // unrecognizable close-up. 0.85x still gives real zoom without losing
@@ -341,7 +357,7 @@ async function boot() {
   // render again.
   controls.update();
   renderer.render(scene, camera);
-  if (initialSource === "static-glb" && centerBlockLooksBlank(renderer)) {
+  if ((initialSource === "static-glb" || initialSource === "auto-rig") && centerBlockLooksBlank(renderer)) {
     console.warn(
       `[iTech Robot] ${CONFIG.model.staticGlbUrl} rendered as a near-blank/washed-out fill — swapping to the PNG mascot.`
     );
@@ -433,7 +449,9 @@ async function boot() {
     raycaster.setFromCamera(ndc, camera);
     const hits = raycaster.intersectObject(scene, true);
     for (const hit of hits) {
-      if (hit.object?.userData?.part) return hit.object.userData.part;
+      const ud = hit.object?.userData;
+      if (ud?.partAt) return ud.partAt(hit); // auto-rigged mesh: part from the hit vertex's bone
+      if (ud?.part) return ud.part;
     }
     return null;
   }

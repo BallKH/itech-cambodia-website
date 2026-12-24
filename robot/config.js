@@ -79,7 +79,10 @@ export const PART_TO_BONES = {
 
 export const CONFIG = {
   model: {
-    type: "static-glb", // "rig" (procedural) | "flat-png" (billboarded art) | "static-glb" (interactive fused mesh, today) | "glb" (future rigged export)
+    // "auto-rig": load the fused Meshy mesh and give it a real skeleton at
+    // runtime (robot/robot-autorig.js), so every per-bone gesture works.
+    // Falls back to "static-glb" behaviour if rigging fails.
+    type: "auto-rig", // "rig" (procedural) | "flat-png" (billboarded art) | "static-glb" (interactive fused mesh, today) | "glb" (future rigged export)
     glbUrl: "assets/robot.glb",
     // Meshy AI "iTech Mascot" (image-to-3D, PBR textured). Optimised from the
     // 90 MB / 2.27M-triangle export down to ~4.8 MB / 136k triangles with
@@ -128,6 +131,54 @@ export const CONFIG = {
     tabletBreakpoint: 1024,
     mobileBreakpoint: 600,
     maxPixelRatio: 2,
+  },
+
+  // Joint map for the runtime auto-rig of the Meshy mascot, in the model's
+  // own coordinates (Y up, facing +Z, bbox ~x±0.5 y±0.95 z±0.39), measured
+  // from the mesh by slicing it (see robot-autorig.js). "R" = +X side, the
+  // same convention the gesture library and procedural rig use. Joints are
+  // pivots; rotating one moves everything skinned below it.
+  autoRig: {
+    joints: {
+      hip: [0, -0.47, 0.01],
+      torso: [0, -0.4, 0.01],
+      neck: [0, 0.1, 0],
+      head: [0, 0.16, 0],
+      armR_upper: [0.33, 0.05, -0.01],
+      armR_fore: [0.4, -0.34, 0.04],
+      armR_hand: [0.4, -0.585, 0.09],
+      fingersR: [0.4, -0.7, 0.1],
+      legR_upper: [0.18, -0.53, 0.01],
+      legR_lower: [0.17, -0.72, 0.02],
+      footR: [0.18, -0.79, 0.02],
+      eyeR: [0.12, 0.62, 0.36],
+      mouth: [0, 0.5, 0.37],
+    },
+    // Region boundaries + soft blend bands (y = height, ax = |x|)
+    regions: {
+      armTopY: 0.105, // arms exist below this height
+      armBottomY: -0.772, // …and above this (curled fingertips reach ~-0.76; feet start at -0.775)
+      shoulderInnerX: 0.25, // shoulder pads blend arm<->torso between these |x|
+      shoulderOuterX: 0.3,
+      armInnerX: 0.3025, // below the shoulder: clear gap between arm and torso/leg
+      shoulderZoneY: -0.15,
+      elbowBand: [-0.38, -0.3],
+      wristBand: [-0.61, -0.56],
+      legTopY: -0.49,
+      crotchBand: [0.02, 0.07], // |x| where thigh takes over from pelvis near the centre
+      hipBand: [-0.57, -0.49],
+      kneeBand: [-0.745, -0.7],
+      ankleBand: [-0.805, -0.775],
+      neckBand: [0.08, 0.13],
+      headBand: [0.13, 0.19],
+      waistBand: [-0.45, -0.36],
+      // Hands rest against the thighs: inside this zone the hand/thigh split
+      // is decided by surface distance from clear seeds (robot-autorig.js).
+      contactZone: { minY: -0.774, maxY: -0.49, armSeedMinX: 0.36, legSeedMaxX: 0.24 },
+    },
+    // Eyes + smile are painted cyan in the texture: this box (model space)
+    // limits the blink/glow shader to the face visor, not the ears or feet.
+    visorBox: { minY: 0.38, maxY: 0.88, minZ: 0.2, maxAbsX: 0.34 },
   },
 
   // Tour guide stands bottom-left. Visitors can drag it elsewhere with the
@@ -203,7 +254,6 @@ export const CONFIG = {
     "stretch",
     "dance",
     "walk",
-    "sitDown",
     "repairServer",
     "showShield",
     "launchHologram",
