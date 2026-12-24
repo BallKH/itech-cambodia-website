@@ -966,11 +966,23 @@ body.nav-open .navbar:not(.is-scrolled) .nav-links a.active { background: var(--
 
 /* 4. Footer rises out of the page instead of starting with a hard edge */
 .site-footer {
-  padding-top: 200px;
-  background: linear-gradient(180deg,
-    var(--cream-50) 0px,
-    rgba(20,44,82,.35) 60px,
-    var(--navy-800) 140px,
-    var(--navy-900) 220px,
-    var(--navy-900) 100%);
+  position: relative;
+  padding-top: 150px;
+  /* Eased curve with blue-tinted mid tones: avoids the milky grey band a
+     straight cream-to-navy blend produces. */
+  background-color: var(--cream-50);
+  background-image:
+    radial-gradient(1000px 110px at 50% 118px, rgba(38,73,127,.38), transparent 70%),
+    linear-gradient(180deg,
+      rgba(38,73,127,0)    0px,
+      rgba(38,73,127,.04) 14px,
+      rgba(38,73,127,.12) 30px,
+      rgba(33,66,116,.26) 46px,
+      rgba(28,58,104,.46) 62px,
+      rgba(22,48,90,.68)  78px,
+      rgba(20,44,82,.86)  94px,
+      rgba(20,44,82,.96) 110px,
+      var(--navy-800)    124px,
+      var(--navy-900)    240px,
+      var(--navy-900)    100%);
 }
