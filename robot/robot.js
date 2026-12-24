@@ -19,11 +19,18 @@ import { state } from "./robot-state.js";
 import { audio } from "./robot-audio.js";
 import { createAnimator } from "./robot-animation.js";
 import { createSpeech } from "./robot-speech.js";
-import { buildProceduralRig, loadGlbRig, loadStaticGlbRig, loadFlatPngRig } from "./robot-rig.js";
+import {
+  buildProceduralRig,
+  loadGlbRig,
+  loadStaticGlbRig,
+  loadFlatPngRig,
+  setupSceneLighting,
+  frameDistance,
+} from "./robot-rig.js";
 import * as THREE from "./vendor/three.module.min.js";
 import { OrbitControls } from "./vendor/OrbitControls.js";
 
-/** True on Data Saver / 2G — skip the ~10MB static-glb mascot for the lightweight PNG instead. */
+/** True on Data Saver / 2G — skip the ~5MB static-glb mascot for the lightweight PNG instead. */
 function isDataSaverConnection() {
   const conn = navigator.connection || navigator.webkitConnection || navigator.mozConnection;
   if (!conn) return false;
@@ -118,7 +125,9 @@ async function loadPreferredRig() {
     } else {
       try {
         return {
-          rig: await loadStaticGlbRig(THREE, `${CONFIG.model.staticGlbUrl}?v=${CONFIG.model.staticGlbVersion || 1}`),
+          rig: await loadStaticGlbRig(THREE, `${CONFIG.model.staticGlbUrl}?v=${CONFIG.model.staticGlbVersion || 1}`, {
+            restYawDeg: CONFIG.model.restYawDeg,
+          }),
           source: "static-glb",
         };
       } catch (err) {
@@ -163,7 +172,17 @@ function buildDOM() {
   hologram.className = "itech-robot-hologram";
   container.appendChild(hologram);
 
-  return { container, canvasHost, hologram };
+  const grip = document.createElement("button");
+  grip.type = "button";
+  grip.className = "itech-robot-grip";
+  grip.title = "Drag to move me · double-click to reset";
+  grip.setAttribute("aria-label", "Move the robot guide. Use arrow keys to move, Home to reset.");
+  grip.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg>';
+  container.appendChild(grip);
+
+  return { container, canvasHost, hologram, grip };
 }
 
 function readGreeted() {
@@ -182,7 +201,8 @@ function writeGreeted() {
 }
 
 async function boot() {
-  const { container, canvasHost, hologram } = buildDOM();
+  const { container, canvasHost, hologram, grip } = buildDOM();
+  setupMoveHandle(container, grip);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(CONFIG.camera.fovDeg, 1, 0.05, 20);
@@ -190,20 +210,10 @@ async function boot() {
   renderer.setClearColor(0x000000, 0);
   canvasHost.appendChild(renderer.domElement);
 
-  // Key + fill + a subtle rim/back light (from behind-above, cool cyan-white
-  // tint) so the shell reads with more depth instead of flat front lighting.
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x2c3450, 1.15));
-  const keyLight = new THREE.DirectionalLight(0xffffff, 0.85);
-  keyLight.position.set(1.1, 1.6, 2.2);
-  scene.add(keyLight);
-  const fillLight = new THREE.DirectionalLight(0xdbe9ff, 0.35);
-  fillLight.position.set(-1.4, 0.5, 1.2);
-  scene.add(fillLight);
-  const rimLight = new THREE.DirectionalLight(0x8fe3ff, 0.4);
-  rimLight.position.set(-0.6, 1.4, -1.8);
-  scene.add(rimLight);
-
   const { rig: initialRig, source: initialSource } = await loadPreferredRig();
+  // PBR mascot -> studio environment + tone mapping; anything else keeps the
+  // original key/fill/rim setup. See robot-rig.js#setupSceneLighting.
+  setupSceneLighting(THREE, scene, renderer, { pbr: !!initialRig.needsEnvironment });
 
   // Two nested wrappers — see robot-animation.js header for why ambient
   // (floater) and reactive (tilter) motion must live on different objects.
@@ -230,8 +240,10 @@ async function boot() {
   // in a comfortable "eye-level-ish" band so every reachable view still
   // reads as the character, while still allowing full 360° horizontal
   // rotation and real zoom.
-  controls.minPolarAngle = Math.PI * 0.32; // ~58°, well short of overhead
-  controls.maxPolarAngle = Math.PI * 0.68; // ~122°, well short of underneath
+  // The full-size PBR tour guide holds up from much steeper angles than the
+  // old chibi billboard, so the band comes from CONFIG.orbit (40°–125°).
+  controls.minPolarAngle = THREE.MathUtils.degToRad(CONFIG.orbit.minPolarDeg);
+  controls.maxPolarAngle = THREE.MathUtils.degToRad(CONFIG.orbit.maxPolarDeg);
   let orbitActive = false;
   controls.addEventListener("start", () => {
     orbitActive = true;
@@ -256,8 +268,9 @@ async function boot() {
     }
     tilter.add(nextRig.group);
     rig = nextRig;
-    const span = Math.max(rig.boundingSize.x, rig.boundingSize.y) * 1.7;
-    const dist = span / 2 / Math.tan((CONFIG.camera.fovDeg * Math.PI) / 360);
+    // Portrait canvas: fit the model's height and its widest horizontal
+    // extent (so it never clips while being orbited) with jump headroom.
+    const dist = frameDistance(rig.boundingSize, CONFIG.camera.fovDeg, 1 / CONFIG.size.aspect);
     camera.position.set(0, 0, dist);
     camera.lookAt(0, 0, 0);
     controls.target.set(0, 0, 0);
@@ -265,8 +278,8 @@ async function boot() {
     // let visitors dolly in far enough to turn the mascot into a distorted,
     // unrecognizable close-up. 0.85x still gives real zoom without losing
     // the character.
-    controls.minDistance = dist * 0.85;
-    controls.maxDistance = dist * 1.8;
+    controls.minDistance = dist * CONFIG.orbit.minZoom;
+    controls.maxDistance = dist * CONFIG.orbit.maxZoom;
     controls.update();
   }
   mountRig(initialRig);
@@ -284,8 +297,8 @@ async function boot() {
   function resize() {
     const px = currentSizePx();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, CONFIG.size.maxPixelRatio));
-    renderer.setSize(px, px, false);
-    camera.aspect = 1;
+    renderer.setSize(px, Math.round(px * CONFIG.size.aspect), false);
+    camera.aspect = 1 / CONFIG.size.aspect;
     camera.updateProjectionMatrix();
   }
   resize();
@@ -301,9 +314,10 @@ async function boot() {
   renderer.render(scene, camera);
   if (initialSource === "static-glb" && centerBlockLooksBlank(renderer)) {
     console.warn(
-      "[iTech Robot] robot-static.glb rendered as a near-blank/washed-out fill (the same failure mode seen before) — swapping to the PNG mascot."
+      `[iTech Robot] ${CONFIG.model.staticGlbUrl} rendered as a near-blank/washed-out fill — swapping to the PNG mascot.`
     );
     try {
+      renderer.toneMapping = THREE.NoToneMapping; // the flat PNG must show its own pixels
       mountRig(await loadPngFallback());
     } catch (err) {
       console.warn(`[iTech Robot] PNG fallback failed too (${err.message}) — keeping the static-glb render.`);
@@ -593,6 +607,95 @@ async function boot() {
   };
 
   container.dispatchEvent(new CustomEvent("itech-robot:ready", { bubbles: true }));
+}
+
+// ---------- grip handle: drag the guide anywhere, remembered per browser ----------
+function readSavedPosition() {
+  try {
+    const v = JSON.parse(localStorage.getItem(CONFIG.position.storageKey) || "null");
+    return v && Number.isFinite(v.left) && Number.isFinite(v.bottom) ? v : null;
+  } catch {
+    return null;
+  }
+}
+function writeSavedPosition(v) {
+  try {
+    if (v) localStorage.setItem(CONFIG.position.storageKey, JSON.stringify(v));
+    else localStorage.removeItem(CONFIG.position.storageKey);
+  } catch {
+    /* storage blocked — the move still works for this page view */
+  }
+}
+
+function setupMoveHandle(container, grip) {
+  const EDGE = 4;
+  let current = null; // {left,bottom} in px when moved, null = stylesheet default
+
+  function apply(left, bottom) {
+    const w = container.offsetWidth || CONFIG.size.desktop;
+    const h = container.offsetHeight || CONFIG.size.desktop * CONFIG.size.aspect;
+    const l = Math.min(Math.max(EDGE, left), Math.max(EDGE, window.innerWidth - w - EDGE));
+    const b = Math.min(Math.max(EDGE, bottom), Math.max(EDGE, window.innerHeight - h - EDGE));
+    container.style.left = `${Math.round(l)}px`;
+    container.style.bottom = `${Math.round(b)}px`;
+    current = { left: l, bottom: b };
+  }
+  function reset() {
+    container.style.left = "";
+    container.style.bottom = "";
+    current = null;
+    writeSavedPosition(null);
+  }
+
+  const saved = readSavedPosition();
+  if (saved) requestAnimationFrame(() => apply(saved.left, saved.bottom));
+
+  let start = null;
+  grip.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const r = container.getBoundingClientRect();
+    start = { x: e.clientX, y: e.clientY, left: r.left, bottom: window.innerHeight - r.bottom };
+    grip.setPointerCapture(e.pointerId);
+    container.classList.add("itech-robot--moving");
+  });
+  grip.addEventListener("pointermove", (e) => {
+    if (!start) return;
+    apply(start.left + (e.clientX - start.x), start.bottom - (e.clientY - start.y));
+  });
+  const end = () => {
+    if (!start) return;
+    start = null;
+    container.classList.remove("itech-robot--moving");
+    if (current) writeSavedPosition(current);
+  };
+  grip.addEventListener("pointerup", end);
+  grip.addEventListener("pointercancel", end);
+  grip.addEventListener("dblclick", (e) => {
+    e.stopPropagation();
+    reset();
+  });
+  grip.addEventListener("keydown", (e) => {
+    const step = e.shiftKey ? 48 : 16;
+    const r = container.getBoundingClientRect();
+    const base = current || { left: r.left, bottom: window.innerHeight - r.bottom };
+    const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+    if (moves[e.key]) {
+      apply(base.left + moves[e.key][0], base.bottom + moves[e.key][1]);
+      writeSavedPosition(current);
+    } else if (e.key === "Home") {
+      reset();
+    } else {
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation(); // don't also trigger the container's Enter/Space greeting
+  });
+  grip.addEventListener("keyup", (e) => e.stopPropagation());
+  window.addEventListener("resize", () => {
+    if (current) apply(current.left, current.bottom);
+  });
 }
 
 // ---------- confetti (double-click / CTA-click celebration) ----------

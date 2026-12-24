@@ -400,7 +400,7 @@ export async function loadGlbRig(THREE, url) {
  * rigged export; switch to loadGlbRig() the moment one exists — nothing
  * else in the codebase needs to change either time.
  */
-export async function loadStaticGlbRig(THREE, url) {
+export async function loadStaticGlbRig(THREE, url, opts = {}) {
   const { GLTFLoader } = await import("./vendor/GLTFLoader.js");
   const loader = new GLTFLoader();
   const gltf = await loader.loadAsync(url);
@@ -415,34 +415,51 @@ export async function loadStaticGlbRig(THREE, url) {
   // and wash the paint out to a flat white silhouette. Swapping to
   // MeshBasicMaterial makes the mesh fully unlit — it always shows exactly
   // the texture pixels, immune to whatever lighting the scene has.
+  // Two kinds of fused export are supported:
+  //  * "baked/unlit" (old robot-static.glb): colors live in an emissive
+  //    texture with baseColor zeroed. Rendered as MeshBasicMaterial so scene
+  //    lights can't wash it out.
+  //  * "PBR" (Meshy AI mascot): a real baseColor map plus metal/roughness and
+  //    normal maps. Kept as MeshStandardMaterial; robot.js gives the scene an
+  //    image-based studio environment (buildStudioEnvironment) because a
+  //    metallic PBR surface with no environment to reflect renders near-black.
   let paintedMeshCount = 0;
+  let pbrMeshCount = 0;
   loaded.traverse((obj) => {
     if (!obj.isMesh) return;
     obj.userData.part = "torso"; // any click -> a generic whole-body reaction
     const src = obj.material;
-    const paint = src?.emissiveMap || src?.map;
-    if (paint) {
-      obj.material = new THREE.MeshBasicMaterial({ map: paint, side: src.side });
+    if (src?.emissiveMap) {
+      obj.material = new THREE.MeshBasicMaterial({ map: src.emissiveMap, side: src.side });
       src.dispose();
       paintedMeshCount += 1;
+    } else if (src?.map) {
+      // Single-sided is correct for a closed mesh and halves fragment work.
+      src.side = THREE.FrontSide;
+      src.envMapIntensity = 1.0;
+      if (src.normalMap) src.normalScale.set(0.85, 0.85);
+      pbrMeshCount += 1;
     }
   });
-  // No baked texture on any mesh means every material stayed a lit
-  // MeshStandardMaterial with a zeroed baseColor — i.e. it would render as
-  // a flat, near-white silhouette. Throw so the caller (robot.js) falls
-  // back to the PNG mascot instead of shipping that broken render.
-  if (paintedMeshCount === 0) {
+  // No texture on any mesh means every material is an untextured lit
+  // MeshStandardMaterial — i.e. a flat silhouette. Throw so the caller
+  // (robot.js) falls back to the PNG mascot instead of shipping that.
+  if (paintedMeshCount === 0 && pbrMeshCount === 0) {
     throw new Error(`${url} has no emissive/base color texture on any mesh — nothing to paint the mesh with`);
   }
 
-  // The export's own origin is whatever Blender's object origin happened
-  // to be (often the feet, or an arbitrary point) — recenter the same way
-  // buildProceduralRig() does so the camera's lookAt(0,0,0) actually frames
-  // the model instead of an off-center crop.
+  // Recenter on the bounding-box center (Meshy exports are already
+  // centered; Blender ones often sit on the feet) so the camera's
+  // lookAt(0,0,0) frames the model. The rest yaw lives on its own pivot
+  // *inside* the rig group, so the animator's tilter can still return to
+  // rotation 0 without undoing the "face into the page" turn.
   const group = new THREE.Group();
-  group.add(loaded);
+  const pivot = new THREE.Group();
+  pivot.add(loaded);
+  group.add(pivot);
   const preBox = new THREE.Box3().setFromObject(loaded);
   loaded.position.sub(preBox.getCenter(new THREE.Vector3()));
+  pivot.rotation.y = THREE.MathUtils.degToRad(opts.restYawDeg || 0);
 
   const bones = {};
   for (const name of BONE_NAMES) {
@@ -455,7 +472,7 @@ export async function loadStaticGlbRig(THREE, url) {
   const box = new THREE.Box3().setFromObject(group);
   const size = box.getSize(new THREE.Vector3());
 
-  return { group, bones, boundingSize: size, materials: null, isStatic: true };
+  return { group, bones, boundingSize: size, materials: null, isStatic: true, needsEnvironment: pbrMeshCount > 0 };
 }
 
 /**
@@ -494,4 +511,87 @@ export async function loadFlatPngRig(THREE, url) {
   const size = box.getSize(new THREE.Vector3());
 
   return { group, bones, boundingSize: size, materials: null, isStatic: true };
+}
+
+/**
+ * A tiny procedural "photo studio" environment map (the same idea as
+ * three.js' RoomEnvironment, kept inline so no extra vendor file is needed):
+ * a neutral grey room with a big soft key panel above-front, a fill on the
+ * left, a warm kicker on the right and a cool cyan rim behind. Prefiltered
+ * through PMREM so metallic/rough PBR surfaces get believable reflections.
+ */
+export function buildStudioEnvironment(THREE, renderer) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const env = new THREE.Scene();
+  const disposables = [];
+  const box = new THREE.BoxGeometry(1, 1, 1);
+  disposables.push(box);
+  const roomMat = new THREE.MeshBasicMaterial({ color: 0x5b6475, side: THREE.BackSide });
+  disposables.push(roomMat);
+  const room = new THREE.Mesh(box, roomMat);
+  room.scale.set(12, 8, 12);
+  env.add(room);
+  function panel(color, intensity, pos, scale) {
+    const m = new THREE.MeshBasicMaterial({ color });
+    m.color.multiplyScalar(intensity); // >1 = HDR emitter inside the half-float PMREM target
+    disposables.push(m);
+    const mesh = new THREE.Mesh(box, m);
+    mesh.position.set(...pos);
+    mesh.scale.set(...scale);
+    mesh.lookAt(0, 0, 0);
+    env.add(mesh);
+  }
+  panel(0xffffff, 9, [0.5, 3.6, 3.2], [4.5, 0.1, 2.6]); // key: big softbox above-front
+  panel(0xe6efff, 3.5, [-5.2, 1.0, 1.5], [0.1, 3.2, 3.6]); // fill: left
+  panel(0xffe2c8, 2.6, [5.2, 0.6, 0.5], [0.1, 2.4, 2.4]); // warm kicker: right
+  panel(0x8fe3ff, 4, [0, 2.2, -5.2], [4, 1.6, 0.1]); // cool brand-cyan rim: behind
+  panel(0x2a3346, 1, [0, -3.9, 0], [10, 0.1, 10]); // dark floor bounce
+  const texture = pmrem.fromScene(env, 0.035).texture;
+  pmrem.dispose();
+  for (const d of disposables) d.dispose();
+  return texture;
+}
+
+/**
+ * Scene lighting shared by robot.js and any preview/test page. `pbr` = the
+ * rig needs the studio environment (Meshy PBR mascot): image-based light
+ * does most of the work, with a directional key for shape and a cyan rim to
+ * separate the silhouette from the page. Otherwise the original setup for
+ * the procedural / unlit rigs is kept exactly as before.
+ */
+export function setupSceneLighting(THREE, scene, renderer, { pbr = false } = {}) {
+  if (pbr) {
+    scene.environment = buildStudioEnvironment(THREE, renderer);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x2c3450, 0.35));
+    const key = new THREE.DirectionalLight(0xffffff, 1.6);
+    key.position.set(1.2, 2.0, 2.4);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0x8fe3ff, 0.9);
+    rim.position.set(-1.0, 1.4, -2.0);
+    scene.add(rim);
+    return;
+  }
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x2c3450, 1.15));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 0.85);
+  keyLight.position.set(1.1, 1.6, 2.2);
+  scene.add(keyLight);
+  const fillLight = new THREE.DirectionalLight(0xdbe9ff, 0.35);
+  fillLight.position.set(-1.4, 0.5, 1.2);
+  scene.add(fillLight);
+  const rimLight = new THREE.DirectionalLight(0x8fe3ff, 0.4);
+  rimLight.position.set(-0.6, 1.4, -1.8);
+  scene.add(rimLight);
+}
+
+/**
+ * Camera distance that fits `boundingSize` inside a viewport of the given
+ * aspect (width / height) with `margin` headroom, for a vertical FOV in deg.
+ */
+export function frameDistance(boundingSize, fovDeg, aspect, margin = 1.22) {
+  const t = Math.tan((fovDeg * Math.PI) / 360);
+  const distV = (boundingSize.y * margin) / 2 / t;
+  const distH = (Math.max(boundingSize.x, boundingSize.z) * margin) / 2 / (t * aspect);
+  return Math.max(distV, distH);
 }

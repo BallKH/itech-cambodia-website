@@ -2,8 +2,8 @@
 
 .itech-assistant-toggle {
   position: absolute;
-  top: 26px;
-  right: -6px;
+  top: 62px;
+  left: -6px;
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -23,8 +23,8 @@
 
 .itech-assistant-panel {
   position: absolute;
-  right: 0;
-  bottom: 112%;
+  left: 0;
+  bottom: 104%;
   width: 272px;
   max-width: calc(100vw - 48px);
   background: #ffffff;
@@ -33,7 +33,7 @@
   overflow: hidden;
   opacity: 0;
   transform: translateY(8px) scale(0.96);
-  transform-origin: bottom right;
+  transform-origin: bottom left;
   transition: opacity 0.2s ease, transform 0.2s ease;
   pointer-events: none;
   font-family: "Inter", system-ui, sans-serif;

@@ -81,8 +81,13 @@ export const CONFIG = {
   model: {
     type: "static-glb", // "rig" (procedural) | "flat-png" (billboarded art) | "static-glb" (interactive fused mesh, today) | "glb" (future rigged export)
     glbUrl: "assets/robot.glb",
-    staticGlbUrl: "assets/robot-static.glb",
-    staticGlbVersion: 1,
+    // Meshy AI "iTech Mascot" (image-to-3D, PBR textured). Optimised from the
+    // 90 MB / 2.27M-triangle export down to ~4.8 MB / 136k triangles with
+    // 2048px textures — see .gitignore for the raw file.
+    staticGlbUrl: "assets/robot-mascot-3d.glb",
+    staticGlbVersion: 2,
+    // Resting turn (degrees) so the tour guide on the left faces into the page.
+    restYawDeg: 22,
     // The flat mascot artwork with its background removed — rendered
     // directly as an unlit billboard when model.type is "flat-png".
     spritePngUrl: "assets/robot-mascot-sprite.png",
@@ -113,18 +118,33 @@ export const CONFIG = {
   },
 
   // Mirrored in robot/css/robot.css media queries — keep both in sync.
+  // Widths in px; the canvas is portrait (height = width * aspect) so a
+  // standing tour guide fills it instead of floating in a square.
   size: {
-    desktop: 140, // px
-    tablet: 110, // px, <= tabletBreakpoint
-    mobile: 90, // px, <= mobileBreakpoint
+    desktop: 160, // px
+    tablet: 124, // px, <= tabletBreakpoint
+    mobile: 96, // px, <= mobileBreakpoint
+    aspect: 1.5,
     tabletBreakpoint: 1024,
     mobileBreakpoint: 600,
     maxPixelRatio: 2,
   },
 
+  // Tour guide stands bottom-left. Visitors can drag it elsewhere with the
+  // grip handle; that spot is remembered per browser under storageKey.
   position: {
-    right: 30,
-    bottom: 25,
+    left: 16,
+    bottom: 16,
+    storageKey: "itech-robot-pos",
+  },
+
+  // Mouse/touch orbit: full 360° turn, generous up/down range (40°–125°) so every side
+  // of the model can be inspected, zoom kept within a readable band.
+  orbit: {
+    minPolarDeg: 40,
+    maxPolarDeg: 125,
+    minZoom: 0.8,
+    maxZoom: 1.8,
   },
 
   camera: {

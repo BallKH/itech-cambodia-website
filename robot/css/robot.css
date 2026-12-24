@@ -3,9 +3,9 @@
 
 .itech-robot {
   position: fixed;
-  right: 30px;
-  bottom: 25px;
-  width: 140px;
+  left: 16px;
+  bottom: 16px;
+  width: 160px;
   z-index: 950;
   outline: none;
   -webkit-tap-highlight-color: transparent;
@@ -17,17 +17,17 @@
 }
 
 @media (max-width: 1024px) {
-  .itech-robot { width: 110px; right: 22px; bottom: 22px; }
+  .itech-robot { width: 124px; left: 12px; bottom: 14px; }
 }
 @media (max-width: 600px) {
-  .itech-robot { width: 90px; right: 14px; bottom: 18px; }
+  .itech-robot { width: 96px; left: 10px; bottom: 12px; }
 }
 
 /* ---------- 3D canvas host ---------- */
 .itech-robot-canvas-host {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 2 / 3; /* portrait — mirrors CONFIG.size.aspect (1.5) */
   filter: drop-shadow(0 10px 14px rgba(14, 31, 61, 0.28));
   transition: transform 0.25s ease, filter 0.25s ease;
 }
@@ -35,14 +35,29 @@
   display: block;
   width: 100%;
   height: 100%;
-  cursor: pointer;
+  cursor: grab;
   touch-action: none;
+}
+
+/* Soft contact shadow so the guide reads as standing, not floating */
+.itech-robot-canvas-host::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 4%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(14, 31, 61, 0.32), rgba(14, 31, 61, 0));
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* ---------- hover: slight scale-up + glow ---------- */
 .itech-robot:hover .itech-robot-canvas-host,
 .itech-robot:focus-visible .itech-robot-canvas-host {
-  transform: scale(1.08);
+  transform: scale(1.04);
+  transform-origin: 50% 100%;
   filter: drop-shadow(0 10px 14px rgba(14, 31, 61, 0.28)) drop-shadow(0 0 16px rgba(62, 198, 255, 0.65));
 }
 
@@ -116,8 +131,8 @@
 /* ---------- speech bubble ---------- */
 .itech-robot-bubble {
   position: absolute;
-  right: 8px;
-  bottom: 108%;
+  left: 8px;
+  bottom: 100%;
   max-width: 190px;
   width: max-content;
   background: #ffffff;
@@ -131,20 +146,20 @@
   box-shadow: 0 10px 26px -8px rgba(14, 31, 61, 0.35), 0 2px 6px rgba(14, 31, 61, 0.12);
   opacity: 0;
   transform: translateY(6px) scale(0.94);
-  transform-origin: bottom right;
+  transform-origin: bottom left;
   transition: opacity 0.22s ease, transform 0.22s ease;
   pointer-events: none;
 }
 .itech-robot-bubble::after {
   content: "";
   position: absolute;
-  right: 22px;
+  left: 22px;
   bottom: -6px;
   width: 12px;
   height: 12px;
   background: #ffffff;
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-  transform: rotate(-45deg);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  transform: rotate(45deg);
 }
 .itech-robot-bubble.show {
   opacity: 1;
@@ -152,10 +167,12 @@
 }
 
 /* ---------- mute toggle ---------- */
+/* Small controls stack in a column on the guide's outer (left) side, clear
+   of page content: grip (move) on top, then mute, then the chat toggle. */
 .itech-robot-mute {
   position: absolute;
-  top: -6px;
-  right: -6px;
+  top: 30px;
+  left: -4px;
   width: 26px;
   height: 26px;
   border-radius: 50%;
@@ -172,6 +189,39 @@
 }
 .itech-robot-mute:hover { opacity: 1; transform: scale(1.08); }
 .itech-robot-mute svg { width: 14px; height: 14px; }
+
+/* ---------- grip handle: drag to reposition the guide ---------- */
+.itech-robot-grip {
+  position: absolute;
+  top: -6px;
+  left: -5px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 31, 61, 0.1);
+  background: #ffffff;
+  color: #0e1f3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: move;
+  touch-action: none;
+  box-shadow: 0 4px 10px -3px rgba(14, 31, 61, 0.3);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 3;
+}
+.itech-robot-grip svg { width: 15px; height: 15px; }
+.itech-robot:hover .itech-robot-grip,
+.itech-robot:focus-within .itech-robot-grip,
+.itech-robot--moving .itech-robot-grip { opacity: 1; transform: scale(1); }
+.itech-robot-grip:focus-visible { outline: 2px solid #3ec6ff; outline-offset: 2px; }
+.itech-robot--moving { cursor: move; user-select: none; }
+.itech-robot--moving .itech-robot-canvas-host { transform: scale(1.04); transition: none; }
+@media (hover: none) {
+  .itech-robot-grip { opacity: 0.85; transform: scale(1); } /* touch: always reachable */
+}
 
 /* ---------- confetti overlay ---------- */
 .itech-robot-confetti {
