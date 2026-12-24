@@ -1204,3 +1204,110 @@ section { padding: 96px 0; }
   .btn-primary::after { display: none; }
   .card, .pillar-card, .lifecycle .process-step, .card .icon-tile, .pillar-card .icon-tile { transition: none; }
 }
+
+/* ==========================================================================
+   Ocean navy theme — the whole site sits on one deep-navy -> ocean-blue
+   gradient (sampled from the reference art: #0F243D -> #183D62 -> #1E4A76
+   -> #21558A). Because the page itself carries the gradient, sections flow
+   into each other with no seams. White cards float on top with dark text;
+   anything sitting directly on the blue switches to light text.
+   ========================================================================== */
+:root {
+  --ocean-900: #0f243d;
+  --ocean-800: #183d62;
+  --ocean-700: #1e4a76;
+  --ocean-600: #21558a;
+  --on-dark: rgba(255,255,255,.86);
+  --on-dark-muted: rgba(255,255,255,.66);
+  --on-dark-line: rgba(255,255,255,.12);
+}
+html { background: var(--ocean-900); }
+body {
+  color: var(--on-dark);
+  background: linear-gradient(180deg, var(--ocean-900) 0%, var(--ocean-800) 35%, var(--ocean-700) 70%, var(--ocean-600) 100%) fixed;
+  background-color: var(--ocean-900);
+}
+h1, h2, h3, h4 { color: #fff; }
+.section-head p, .svc-panel-head p, .value-row p { color: var(--on-dark-muted); }
+.value-row { border-bottom-color: var(--on-dark-line); }
+
+/* White surfaces keep the original dark-on-light typography */
+.card, .pillar-card, .logo-chip, .svc-list li, .process-step, .customer-card, .form-card {
+  color: var(--ink-700);
+}
+.card h3, .card h4, .pillar-card h3, .process-step h4, .customer-card h4, .form-card h3, .form-card h4 {
+  color: var(--navy-900);
+}
+
+/* Sections are transparent so the page gradient shows through seamlessly */
+.hero, .page-header { background-color: transparent; }
+.hero {
+  padding-bottom: 150px;
+  background: radial-gradient(1100px 520px at 82% -10%, rgba(243,106,31,.16), transparent 60%);
+}
+.page-header {
+  padding-bottom: 96px;
+  background: radial-gradient(900px 420px at 85% -20%, rgba(243,106,31,.18), transparent 60%);
+}
+.hero::after, .page-header::after { display: none; }
+.pillars { margin-top: -84px; }
+.bg-alt {
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.035) 22%, rgba(255,255,255,.035) 78%, rgba(255,255,255,0) 100%);
+}
+.bg-navy, .bg-navy:has(+ .site-footer) {
+  padding: 120px 0;
+  background-color: transparent;
+  background-image: radial-gradient(900px 300px at 50% 50%, rgba(243,106,31,.12), transparent 70%);
+}
+.site-footer, .bg-navy + .site-footer {
+  padding-top: 140px;
+  background-color: transparent;
+  background-image: linear-gradient(180deg, rgba(8,20,36,0) 0px, rgba(8,20,36,.35) 70px, rgba(8,20,36,.62) 150px, rgba(8,20,36,.7) 100%);
+}
+
+/* Panels that were cement -> deep navy glass */
+.cta-band {
+  background: radial-gradient(700px 300px at 15% 0%, rgba(243,106,31,.25), transparent 60%),
+              linear-gradient(135deg, rgba(15,36,61,.92), rgba(30,74,118,.75));
+  border: 1px solid var(--on-dark-line);
+  box-shadow: 0 30px 60px -20px rgba(4,12,24,.55);
+}
+.contact-info-card {
+  background-color: var(--ocean-900);
+  background-image:
+    radial-gradient(500px 260px at 90% 0%, rgba(243,106,31,.22), transparent 60%),
+    linear-gradient(160deg, var(--ocean-900), var(--ocean-700));
+  border: 1px solid var(--on-dark-line);
+}
+.about-media-inner { background: linear-gradient(160deg, var(--ocean-900), var(--ocean-700)); }
+.hero-core { background: linear-gradient(140deg, rgba(243,106,31,.9), rgba(15,36,61,.45)); }
+
+/* Navbar: navy glass instead of cement */
+.navbar, .navbar.is-scrolled { background: linear-gradient(180deg, rgba(15,36,61,.6), rgba(15,36,61,0)); }
+.navbar.is-scrolled { background: transparent; }
+.navbar.is-scrolled .nav-inner {
+  background: rgba(15,36,61,.82);
+  box-shadow: 0 18px 40px rgba(4,12,24,.4), inset 0 1px 0 rgba(255,255,255,.08);
+}
+@media (max-width: 920px) {
+  body.nav-open .nav-links { background: rgba(15,36,61,.97); }
+}
+
+/* Small components that sat on light backgrounds */
+.section-tag { color: var(--orange-400); background: rgba(243,106,31,.14); }
+.chip { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); color: #fff; }
+.btn-ghost { color: #fff; border-color: rgba(255,255,255,.32); }
+.btn-ghost:hover { color: var(--orange-400); border-color: var(--orange-400); }
+.btn-navy { background: #fff; color: var(--navy-900); }
+.btn-navy:hover { background: #fff; color: var(--orange-600); }
+.svc-tab.active { background: var(--orange-500); border-color: var(--orange-500); color: #fff; }
+
+/* Futuristic accents retuned from cement to ocean blue */
+.card::before, .pillar-card::before {
+  background: linear-gradient(135deg, var(--orange-400), rgba(110,170,235,.55) 45%, rgba(110,170,235,0) 75%);
+}
+@media (min-width: 901px) {
+  .lifecycle::before {
+    background: linear-gradient(90deg, rgba(243,106,31,0), var(--orange-400) 15%, rgba(140,195,255,.9) 50%, var(--orange-400) 85%, rgba(243,106,31,0));
+  }
+}
