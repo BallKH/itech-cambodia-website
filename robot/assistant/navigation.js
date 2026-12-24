@@ -5,10 +5,15 @@
 // thrown error, since the assistant must never break the page it's
 // helping visitors navigate.
 
+/** "partners.html" for both "/partners" (Vercel cleanUrls) and "/partners.html". */
+function normalizePage(name) {
+  const file = (name || "").split("#")[0].split("?")[0].replace(/^\/+/, "");
+  if (!file || file === "index" || file === "index.html") return "index.html";
+  return file.endsWith(".html") ? file : `${file}.html`;
+}
+
 function currentPageFile() {
-  const path = window.location.pathname;
-  const file = path.split("/").pop();
-  return file && file.length ? file : "index.html";
+  return normalizePage(window.location.pathname.split("/").pop());
 }
 
 function highlightEl(el) {
@@ -39,7 +44,7 @@ export function activateServiceTab(sectionId) {
 }
 
 export function navigateTo(page, sectionId) {
-  const target = page || currentPageFile();
+  const target = page ? normalizePage(page) : currentPageFile();
   if (target === currentPageFile()) {
     if (sectionId) {
       if (!activateServiceTab(sectionId)) scrollToSection(sectionId);

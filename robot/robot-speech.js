@@ -1,8 +1,8 @@
 // iTech Cambodia — AI Robot Mascot — speech bubble + text-to-speech
-// Builds its own DOM (bubble + mute toggle). Every spoken line shows in the
-// bubble immediately; the voice (SpeechSynthesis) only starts once audio has
-// been unlocked by a user gesture (see robot-audio.js) — mirrors the same
-// "no autoplay" rule for the voice as for sound effects.
+// Builds its own DOM (bubble + mute toggle). Every line shows in the bubble
+// immediately; the voice (SpeechSynthesis) is attempted straight away and,
+// if the browser's autoplay policy refuses it, retried on the visitor's
+// first click/key press (see speakAloud).
 
 import { CONFIG } from "./config.js";
 import { state } from "./robot-state.js";
@@ -57,10 +57,14 @@ export function createSpeech(container) {
   }
 
   let hideTimer = null;
+  // A line the browser refused to voice (no user gesture on this page yet —
+  // typical on the very first visit). It's spoken on the first click/key
+  // press instead, as long as it's still the latest line.
+  let pendingVoice = null;
 
-  /** Cancels any in-progress utterance before starting the new one. */
   function speakAloud(text) {
-    if (!CONFIG.tts.enabled || state.muted || !audio.isUnlocked() || !window.speechSynthesis) return;
+    if (!CONFIG.tts.enabled || state.muted || !window.speechSynthesis) return;
+    pendingVoice = null;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, ""));
     utter.lang = CONFIG.tts.lang;
@@ -68,30 +72,40 @@ export function createSpeech(container) {
     utter.pitch = CONFIG.tts.pitch;
     utter.volume = CONFIG.tts.volume;
     if (ttsVoice) utter.voice = ttsVoice;
+    utter.onerror = (e) => {
+      // Autoplay policy: Chrome/Edge allow speech right after a same-site
+      // link click (e.g. the menu), but refuse it on a cold first visit.
+      if (e.error === "not-allowed" && !audio.isUnlocked()) pendingVoice = text;
+    };
     window.speechSynthesis.speak(utter);
   }
 
-  function say(text, ms = CONFIG.timing.speechAutoHideMs) {
+  on("audio:unlocked", () => {
+    if (!pendingVoice) return;
+    const text = pendingVoice;
+    pendingVoice = null;
+    bubble.textContent = text;
+    bubble.classList.add("show");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hide, CONFIG.timing.pageIntroHideMs);
+    speakAloud(text);
+  });
+
+  /**
+   * Shows `text` in the bubble. `voice: false` keeps it a silent bubble —
+   * used for playful click reactions so the guide only *talks* for page
+   * intros and answers the visitor asked for.
+   */
+  function say(text, ms = CONFIG.timing.speechAutoHideMs, { voice = true } = {}) {
     bubble.textContent = text;
     bubble.classList.add("show");
     clearTimeout(hideTimer);
     if (ms > 0) hideTimer = setTimeout(hide, ms);
-    speakAloud(text);
+    if (voice) speakAloud(text);
   }
   function hide() {
     bubble.classList.remove("show");
   }
-
-  // ---------- section awareness ----------
-  let lastSpokenAt = 0;
-  on("section", (e) => {
-    const msg = CONFIG.sectionMessages[e.detail.id];
-    if (!msg) return;
-    const now = performance.now();
-    if (now - lastSpokenAt < 4000) return;
-    lastSpokenAt = now;
-    say(msg);
-  });
 
   return { say, hide };
 }

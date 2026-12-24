@@ -167,6 +167,7 @@ export const CONFIG = {
     randomEventMinMs: 20000,
     randomEventMaxMs: 60000,
     greetingDelayMs: 900,
+    pageIntroHideMs: 7000,
     speechAutoHideMs: 5000,
     doubleClickWindowMs: 320,
     hologramAutoHideMs: 2600,
@@ -179,13 +180,16 @@ export const CONFIG = {
     "How may I help you?",
   ],
 
-  sectionMessages: {
-    hero: "Welcome to iTech Cambodia! 👋",
-    about: "Let me introduce our company — certified engineers you can trust.",
-    services: "We provide cloud, virtualization, and cybersecurity.",
-    partners: "Thanks to our world-class technology partners.",
-    customers: "Trusted across Cambodia's leading businesses.",
-    contact: "Let's build something together — I'd love to help.",
+  // One spoken intro per page, said when the visitor lands on it (first
+  // visit or a menu click). Nothing is said while scrolling between
+  // sections — the guide only speaks again when asked (chat, Enter key).
+  pageMessages: {
+    home: "Welcome to iTech Cambodia! I'm your guide. Use the menu to explore, or ask me anything.",
+    about: "This is About Us — who we are, our vision, and the certified team behind iTech Cambodia.",
+    services: "Here are our services — IT infrastructure, data center and cloud, and digital solutions.",
+    partners: "These are our technology partners — world-class brands we design and deliver with.",
+    customers: "Meet some of the leading Cambodian businesses that trust iTech Cambodia.",
+    contact: "Let's talk! Send us a message or call — our team will get back to you quickly.",
   },
 
   // Full idle-behavior library — never the same one twice in a row.
@@ -238,10 +242,6 @@ export const CONFIG = {
     selectors: ".btn, .card, .pillar-card, .customer-card, .value-row, .svc-tab, .partner-logo",
   },
   ctaSelectors: ".btn-primary",
-
-  session: {
-    greetedKey: "itech-robot-greeted",
-  },
 
   a11y: {
     label: "iTech Cambodia AI assistant mascot. Press Enter to greet.",

@@ -185,24 +185,23 @@ function buildDOM() {
   return { container, canvasHost, hologram, grip };
 }
 
-function readGreeted() {
-  try {
-    return sessionStorage.getItem(CONFIG.session.greetedKey) === "1";
-  } catch {
-    return false;
-  }
-}
-function writeGreeted() {
-  try {
-    sessionStorage.setItem(CONFIG.session.greetedKey, "1");
-  } catch {
-    /* private-mode storage may throw — non-fatal, just re-greets next load */
-  }
+/** Which page this is, from the URL — works with and without Vercel's
+ * cleanUrls ("/partners" and "/partners.html" both map to "partners"). */
+function currentPageKey() {
+  const file = (window.location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+  return !file || file === "index" ? "home" : file;
 }
 
 async function boot() {
   const { container, canvasHost, hologram, grip } = buildDOM();
   setupMoveHandle(container, grip);
+
+  // Speech comes up before the ~5MB model finishes downloading, so the page
+  // intro (one line per page — see CONFIG.pageMessages) is never held back
+  // by a slow connection. Scrolling through sections stays quiet.
+  const speaker = createSpeech(container);
+  const pageIntro = CONFIG.pageMessages[currentPageKey()] || CONFIG.pageMessages.home;
+  setTimeout(() => speaker.say(pageIntro, CONFIG.timing.pageIntroHideMs), CONFIG.timing.greetingDelayMs);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(CONFIG.camera.fovDeg, 1, 0.05, 20);
@@ -341,8 +340,6 @@ async function boot() {
 
   const animator = createAnimator(rig, { floater, tilter });
   animator.setHologramHandlers(showHologram, hideHologram);
-  const speaker = createSpeech(container);
-
   let running = true;
   let rafId = null;
   function renderLoop() {
@@ -387,7 +384,7 @@ async function boot() {
       case "tablet": {
         const topic = CONFIG.hologramTopics[Math.floor(Math.random() * CONFIG.hologramTopics.length)];
         animator.useTablet(topic);
-        speaker.say(`Showing ${topic} overview`, 2200);
+        speaker.say(`Showing ${topic} overview`, 2200, { voice: false });
         return;
       }
       default:
@@ -432,7 +429,7 @@ async function boot() {
 
     if (isDoubleClick) {
       animator.celebrate(() => spawnConfetti(container));
-      speaker.say("Yay! 🎉", 2200);
+      speaker.say("Yay! 🎉", 2200, { voice: false });
       return;
     }
     if (!part) return;
@@ -441,7 +438,7 @@ async function boot() {
     if (count === CONFIG.easterEggs.clickCount) {
       setTimeout(() => {
         animator.dance();
-        speaker.say("Whee! You found my dance! 🕺", 2600);
+        speaker.say("Whee! You found my dance! 🕺", 2600, { voice: false });
       }, 500);
     }
   });
@@ -452,7 +449,7 @@ async function boot() {
       e.preventDefault();
       if (!animator.isBusy()) {
         animator.greetWave();
-        speaker.say(CONFIG.greetings[Math.floor(Math.random() * CONFIG.greetings.length)]);
+        speaker.say(pageIntro, CONFIG.timing.pageIntroHideMs); // repeat this page's intro on request
       }
     } else if (e.key === "Escape") {
       speaker.hide();
@@ -538,32 +535,8 @@ async function boot() {
     { passive: true }
   );
 
-  // ---------- section awareness ----------
-  const sections = document.querySelectorAll("section[id], [data-robot-section]");
-  if (sections.length && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((en) => en.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) {
-          const id = visible.target.dataset.robotSection || visible.target.id;
-          if (CONFIG.sectionMessages[id]) state.setSection(id);
-        }
-      },
-      { threshold: [0.4, 0.6] }
-    );
-    sections.forEach((s) => io.observe(s));
-  }
-
-  // ---------- greeting: once per visitor session ----------
-  if (!readGreeted()) {
-    setTimeout(() => {
-      animator.greetWave();
-      speaker.say(CONFIG.greetings[Math.floor(Math.random() * CONFIG.greetings.length)]);
-      writeGreeted();
-    }, CONFIG.timing.greetingDelayMs);
-  }
+  // Wave along with the page intro once the model is on screen.
+  animator.greetWave();
 
   // ---------- public API + plugin system for future LLM/AI-employee integration ----------
   const plugins = new Map();
@@ -744,13 +717,25 @@ function spawnConfetti(container) {
   requestAnimationFrame(step);
 }
 
+// Boots after the page's own `load` (so the mascot never competes with the
+// page's first paint), but no later than 1.5s after the DOM is ready —
+// pages with many images or an embedded map (partners, contact) can take
+// several seconds to fire `load`, which would delay the page intro.
+const MAX_LOAD_WAIT_MS = 1500;
 function scheduleBoot() {
-  const start = () =>
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
     setTimeout(() => {
       boot().catch((err) => console.error("[iTech Robot] failed to start:", err));
     }, CONFIG.performance.idleInitDelayMs);
-  if (document.readyState === "complete") start();
-  else window.addEventListener("load", start, { once: true });
+  };
+  if (document.readyState === "complete") return start();
+  window.addEventListener("load", start, { once: true });
+  const armFallback = () => setTimeout(start, MAX_LOAD_WAIT_MS);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", armFallback, { once: true });
+  else armFallback();
 }
 
 scheduleBoot();

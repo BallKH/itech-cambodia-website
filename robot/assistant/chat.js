@@ -18,6 +18,32 @@ import { logger } from "./logger.js";
 const OUT_OF_SCOPE_REPLY =
   "I can only help with questions about iTech Cambodia — our services, solutions, partners, or how to reach us. Try asking about cloud & data center, cybersecurity, networking, or SAP, for example.";
 
+// Direct page commands ("go to partners", "open contact page", "take me
+// home", or just "services") are handled locally and instantly — no
+// search ranking or API call that could land on a same-named *section* of
+// another page (e.g. the Home page's partners teaser) instead.
+const PAGE_ALIASES = [
+  { page: "index.html", name: "Home", words: ["home", "homepage", "home page", "main page", "start"] },
+  { page: "about.html", name: "About Us", words: ["about", "about us", "who are you", "company"] },
+  { page: "services.html", name: "Services", words: ["services", "service", "solutions"] },
+  { page: "partners.html", name: "Partners", words: ["partners", "partner", "partner page", "brands", "vendors"] },
+  { page: "customers.html", name: "Customers", words: ["customers", "customer", "clients", "client"] },
+  { page: "contact.html", name: "Contact", words: ["contact", "contact us", "get a quote", "quote"] },
+];
+const NAV_VERB = /^(?:please\s+)?(?:go(?:\s+back)?\s+to|goto|open|show(?:\s+me)?|take\s+me(?:\s+(?:back\s+)?to)?|navigate\s+to|visit|bring\s+me\s+to|i\s+want\s+to\s+see|let'?s\s+see)\s+/;
+
+export function matchPageCommand(query) {
+  let q = query.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim();
+  const hadVerb = NAV_VERB.test(q);
+  q = q.replace(NAV_VERB, "").replace(/^(?:the|your|our)\s+/, "").replace(/\s+(?:page|section|tab)$/, "").trim();
+  for (const entry of PAGE_ALIASES) {
+    // A bare page word ("partners") counts; a longer sentence only counts
+    // when it starts with a navigation verb ("go to partners").
+    if (entry.words.includes(q) && (hadVerb || q.split(" ").length <= 2)) return entry;
+  }
+  return null;
+}
+
 function pickGreetingReply() {
   return GREETING_REPLIES[Math.floor(Math.random() * GREETING_REPLIES.length)];
 }
@@ -116,6 +142,18 @@ async function consumeStream(body, onDelta) {
 export async function ask(query, opts = {}) {
   const trimmed = (query || "").trim().slice(0, ASSISTANT_CONFIG.query.maxLength);
   if (!trimmed) return { reply: "", action: null };
+
+  const pageCmd = matchPageCommand(trimmed);
+  if (pageCmd) {
+    const reply = `Sure — taking you to ${pageCmd.name}.`;
+    const action = { type: "navigateTo", page: pageCmd.page };
+    pushTurn("user", trimmed);
+    pushTurn("assistant", reply);
+    opts.onDelta?.(reply);
+    // Let the reply render (and start speaking) before the page changes.
+    setTimeout(() => runAction(action), 900);
+    return { reply, action };
+  }
 
   let index;
   try {
