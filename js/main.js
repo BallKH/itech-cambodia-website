@@ -19,11 +19,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const backTop = document.querySelector(".back-top");
   const onScroll = () => {
     const scrolled = window.scrollY > 12;
-    if (navbar) navbar.classList.toggle("is-scrolled", scrolled);
+    if (navbar) {
+      navbar.classList.toggle("is-scrolled", scrolled);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      navbar.style.setProperty("--scroll-progress", max > 0 ? Math.min(window.scrollY / max, 1).toFixed(4) : 0);
+    }
     if (backTop) backTop.classList.toggle("show", window.scrollY > 480);
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  // Pages opened at an anchor (e.g. /#why-itech) jump without a scroll event.
+  window.addEventListener("load", onScroll);
+  window.addEventListener("hashchange", onScroll);
 
   if (backTop) {
     backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));

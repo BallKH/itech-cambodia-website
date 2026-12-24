@@ -910,28 +910,83 @@ section { padding: 96px 0; }
    Sections blend into each other instead of meeting at hard edges.
    ========================================================================== */
 
-/* 1. Navbar: transparent glass over the dark hero, frosted light once scrolled */
-.navbar:not(.is-scrolled) {
+/* 1. Navbar: transparent over the dark hero; once scrolled it shrinks into a
+      floating frosted-navy "island" with an orange scroll-progress line. */
+.navbar,
+.navbar.is-scrolled {
   background: linear-gradient(180deg, rgba(14,31,61,.55), rgba(14,31,61,0));
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  border-color: transparent;
+  box-shadow: none;
+  transition: background .4s ease;
 }
-.navbar:not(.is-scrolled) .brand-logo { filter: brightness(0) invert(1); }
-.navbar:not(.is-scrolled) .nav-links a { color: rgba(255,255,255,.82); }
-.navbar:not(.is-scrolled) .nav-links a:hover { background: rgba(255,255,255,.12); color: #fff; }
-.navbar:not(.is-scrolled) .nav-links a.active { background: #fff; color: var(--navy-900); }
-.navbar:not(.is-scrolled) .nav-actions .btn-ghost { color: #fff; border-color: rgba(255,255,255,.35); }
-.navbar:not(.is-scrolled) .nav-actions .btn-ghost:hover { border-color: var(--orange-400); color: var(--orange-400); }
-.navbar:not(.is-scrolled) .nav-toggle span { background: #fff; }
-.navbar .brand-logo,
-.navbar .nav-links a,
-.navbar .nav-actions .btn-ghost { transition: filter .25s ease, color .25s ease, background .25s ease, border-color .25s ease; }
-/* Mobile menu open at the top of the page: use the solid light bar */
-body.nav-open .navbar:not(.is-scrolled) { background: rgba(251,249,246,.98); }
-body.nav-open .navbar:not(.is-scrolled) .brand-logo { filter: none; }
-body.nav-open .navbar:not(.is-scrolled) .nav-toggle span { background: var(--navy-900); }
-body.nav-open .navbar:not(.is-scrolled) .nav-links a { color: var(--ink-700); }
-body.nav-open .navbar:not(.is-scrolled) .nav-links a.active { background: var(--navy-900); color: #fff; }
+.navbar.is-scrolled { background: transparent; }
+
+.navbar .nav-inner {
+  position: relative;
+  height: 100%;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition:
+    max-width .5s cubic-bezier(.2,.8,.2,1),
+    height .5s cubic-bezier(.2,.8,.2,1),
+    padding .5s cubic-bezier(.2,.8,.2,1),
+    background .4s ease, border-color .4s ease, box-shadow .4s ease;
+}
+.navbar.is-scrolled .nav-inner {
+  max-width: calc(var(--container) - 24px);
+  height: 62px;
+  padding: 0 10px 0 22px;
+  background: rgba(14,31,61,.88);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-color: rgba(255,255,255,.10);
+  box-shadow: 0 18px 40px rgba(14,31,61,.28), inset 0 1px 0 rgba(255,255,255,.08);
+  overflow: hidden;
+}
+/* Scroll progress line along the bottom of the island */
+.navbar .nav-inner::after {
+  content: "";
+  position: absolute;
+  left: 28px; bottom: 0;
+  height: 2px;
+  width: calc(100% - 56px);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(90deg, var(--orange-500), var(--orange-400));
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+.navbar.is-scrolled .nav-inner::after { opacity: 1; }
+
+.navbar .brand-logo { filter: brightness(0) invert(1); transition: height .5s cubic-bezier(.2,.8,.2,1); }
+.navbar.is-scrolled .brand-logo { height: 36px; }
+.navbar .nav-links a { color: rgba(255,255,255,.82); transition: color .25s ease, background .25s ease; }
+.navbar .nav-links a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.navbar .nav-links a.active { background: #fff; color: var(--navy-900); }
+.navbar .nav-actions .btn-ghost { color: #fff; border-color: rgba(255,255,255,.35); }
+.navbar .nav-actions .btn-ghost:hover { border-color: var(--orange-400); color: var(--orange-400); }
+.navbar .nav-actions .btn { transition: padding .5s cubic-bezier(.2,.8,.2,1), transform .2s ease, border-color .25s ease, color .25s ease; }
+.navbar.is-scrolled .nav-actions .btn { padding: 9px 20px; }
+.navbar .nav-toggle span { background: #fff; }
+
+/* Mobile menu: dark glass panel that matches the island */
+@media (max-width: 920px) {
+  .navbar.is-scrolled .nav-inner { max-width: calc(100% - 20px); height: 58px; padding: 0 8px 0 16px; }
+  .nav-actions { margin-left: auto; }
+  .nav-inner { gap: 12px; }
+  body.nav-open .nav-links {
+    background: rgba(14,31,61,.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar .nav-inner, .navbar .brand-logo, .navbar .nav-actions .btn { transition: none; }
+}
 
 /* 2. Dark hero / page header melts into the cream page below */
 .hero { padding-bottom: 190px; }
