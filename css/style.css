@@ -1292,11 +1292,24 @@ section { padding: 96px 0; }
 /* ==========================================================================
    Typography: Kantumruy Pro — light body, bold headings
    ========================================================================== */
-body { font-weight: 300; }
+/* Extra-light body copy; UI labels light-regular; headings stay bold */
+body { font-weight: 200; }
 h1, h2, h3, h4 { font-weight: 700; }
-strong, b { font-weight: 700; }
-.btn, .nav-links a, label, .section-tag, .chip, .svc-tab, .hero-stat span { font-weight: 500; }
-.hero-lead, .section-head p { font-weight: 300; }
+strong, b, .hero-stat b { font-weight: 700; }
+.btn, .nav-links a, label, .section-tag, .chip, .svc-tab, .svc-list li,
+.footer-col h4, .contact-item h4, .field label { font-weight: 400; }
+.hero-stat span, .footer-col a, .footer-col li, .footer-brand p,
+.footer-col .contact-item p, .footer-col .contact-item a, .footer-bottom { font-weight: 300; }
+.hero-lead, .section-head p, .page-header p { font-weight: 200; }
+
+/* Thin type needs a touch more contrast on the dark blue areas */
+.hero-lead { color: rgba(255,255,255,.84); }
+.page-header p { color: rgba(255,255,255,.82); }
+.hero-stat span { color: rgba(255,255,255,.7); }
+.site-footer { color: rgba(255,255,255,.74); }
+.footer-col a, .footer-col li a, .footer-brand p,
+.footer-col .contact-item p, .footer-col .contact-item a { color: rgba(255,255,255,.74); }
+.footer-col a:hover, .footer-col li a:hover, .footer-col .contact-item a:hover { color: var(--orange-400); }
 
 /* ==========================================================================
    Theme toggle (top-right of the navbar)
@@ -1391,3 +1404,16 @@ strong, b { font-weight: 700; }
   .navbar .nav-inner,
   .navbar.is-scrolled .nav-inner { padding-right: 58px; }
 }
+/* Extra-light copy on white: slightly deeper greys keep it readable
+   (dark mode redefines these tokens with its own light text colours) */
+:root:not([data-theme="dark"]) {
+  --ink-700: #2b3140;
+  --ink-500: #4f5666;
+}
+/* Card descriptions: a touch darker than the extra-light body copy */
+.card p, .pillar-card p, .solution-card p, .customer-card span,
+.process-step p, .value-row p, .svc-panel-head p { font-weight: 300; }
+:root:not([data-theme="dark"]) .card p,
+:root:not([data-theme="dark"]) .pillar-card p,
+:root:not([data-theme="dark"]) .solution-card p,
+:root:not([data-theme="dark"]) .process-step p { color: #434a59; }
