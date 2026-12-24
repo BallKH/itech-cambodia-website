@@ -1280,18 +1280,10 @@ section { padding: 96px 0; }
 /* Inner pages: no breadcrumb, title starts at the same height as Home's */
 .page-header { padding-top: calc(var(--nav-h) + 44px); }
 
-/* Logo: full-colour on a frosted white badge at the top of the page (the
-   dark wordmark needs a light ground), white once the navbar is scrolled */
-.navbar .brand {
-  border-radius: 14px;
-  transition: background .4s ease, padding .4s ease, box-shadow .4s ease;
-}
-.navbar:not(.is-scrolled) .brand {
-  background: rgba(255,255,255,.95);
-  padding: 6px 14px;
-  box-shadow: 0 8px 24px rgba(4,12,24,.28);
-}
-.navbar:not(.is-scrolled) .brand-logo { filter: none; height: 38px; }
+/* Logo: at the top of the page the colour icon shows on a transparent
+   background (assets/logo-on-dark.png has the wordmark in white so it reads
+   on the dark banner); once the navbar is scrolled the whole logo turns white. */
+.navbar:not(.is-scrolled) .brand-logo { filter: none; }
 @media (min-width: 901px) {
   .hero-grid { grid-template-columns: 1.15fr .85fr; }
   .hero-stats { gap: 30px; flex-wrap: nowrap; }
