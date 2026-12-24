@@ -48,7 +48,7 @@
   bottom: 4%;
   height: 7%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(14, 31, 61, 0.32), rgba(14, 31, 61, 0));
+  background: radial-gradient(closest-side, rgba(14, 31, 61, 0.18), rgba(14, 31, 61, 0));
   z-index: -1;
   pointer-events: none;
 }
