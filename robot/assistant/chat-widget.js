@@ -11,13 +11,24 @@ import { ask } from "./chat.js";
 import { supportsVoiceInput, listenOnce } from "./voice.js";
 import { getHistory } from "./memory.js";
 
+/** Injects assistant.css and resolves once it has loaded (or after 3s at
+ * most), so the chat panel is never shown as unstyled text. */
 function injectStylesheet() {
   const href = new URL("./assistant.css", import.meta.url).href;
-  if (document.querySelector(`link[href="${href}"]`)) return;
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.href = href;
-  document.head.appendChild(link);
+  let link = document.querySelector(`link[href="${href}"]`);
+  if (link && link.sheet) return Promise.resolve();
+  if (!link) {
+    link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+  }
+  return new Promise((resolve) => {
+    const done = () => resolve();
+    link.addEventListener("load", done, { once: true });
+    link.addEventListener("error", done, { once: true });
+    setTimeout(done, 3000);
+  });
 }
 
 function icon(inner) {
@@ -153,15 +164,13 @@ function buildWidget(container) {
 function boot() {
   const existing = document.getElementById("itech-robot");
   if (existing) {
-    injectStylesheet();
-    buildWidget(existing);
+    injectStylesheet().then(() => buildWidget(existing));
     return;
   }
   document.addEventListener(
     "itech-robot:ready",
     (e) => {
-      injectStylesheet();
-      buildWidget(e.target);
+      injectStylesheet().then(() => buildWidget(e.target));
     },
     { once: true }
   );

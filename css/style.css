@@ -1256,3 +1256,42 @@ section { padding: 96px 0; }
    "Also covering" chip row was widening the left hero column and pushing
    the floating service chips off the right edge. Let it scroll instead. */
 .hero-grid > * { min-width: 0; }
+
+/* ==========================================================================
+   Header & hero alignment
+   ========================================================================== */
+/* Home title: its own full-width row, exactly two lines on desktop/tablet */
+.hero { padding-top: calc(var(--nav-h) + 44px); }
+.hero .hero-title {
+  grid-column: 1 / -1;
+  margin-bottom: 6px;
+  font-size: clamp(34px, 4.6vw, 60px);
+  line-height: 1.12;
+}
+.hero .hero-title span { display: block; }
+.hero .hero-title .hero-title-l1 { color: #fff; }
+.hero .hero-title .hero-title-l2 { color: var(--orange-400); }
+@media (min-width: 901px) {
+  .hero .hero-title .hero-title-l1 { white-space: nowrap; }
+}
+.hero-grid { row-gap: 22px; }
+
+/* Inner pages: no breadcrumb, title starts at the same height as Home's */
+.page-header { padding-top: calc(var(--nav-h) + 44px); }
+
+/* Logo: full-colour on a frosted white badge at the top of the page (the
+   dark wordmark needs a light ground), white once the navbar is scrolled */
+.navbar .brand {
+  border-radius: 14px;
+  transition: background .4s ease, padding .4s ease, box-shadow .4s ease;
+}
+.navbar:not(.is-scrolled) .brand {
+  background: rgba(255,255,255,.95);
+  padding: 6px 14px;
+  box-shadow: 0 8px 24px rgba(4,12,24,.28);
+}
+.navbar:not(.is-scrolled) .brand-logo { filter: none; height: 38px; }
+@media (min-width: 901px) {
+  .hero-grid { grid-template-columns: 1.15fr .85fr; }
+  .hero-stats { gap: 30px; flex-wrap: nowrap; }
+}

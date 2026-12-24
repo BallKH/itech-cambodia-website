@@ -88,13 +88,24 @@ function centerBlockLooksBlank(renderer) {
   }
 }
 
+/** Injects robot.css; resolves once loaded (3s cap) so the guide and its
+ * speech bubble never flash as unstyled text. */
 function injectStylesheet() {
   const href = new URL("./css/robot.css", import.meta.url).href;
-  if (document.querySelector(`link[href="${href}"]`)) return;
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.href = href;
-  document.head.appendChild(link);
+  let link = document.querySelector(`link[href="${href}"]`);
+  if (link && link.sheet) return Promise.resolve();
+  if (!link) {
+    link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+  }
+  return new Promise((resolve) => {
+    const done = () => resolve();
+    link.addEventListener("load", done, { once: true });
+    link.addEventListener("error", done, { once: true });
+    setTimeout(done, 3000);
+  });
 }
 
 async function loadPngFallback() {
@@ -150,7 +161,6 @@ async function loadPreferredRig() {
 }
 
 function buildDOM() {
-  injectStylesheet();
   const container = document.createElement("div");
   container.id = "itech-robot";
   container.className = "itech-robot itech-robot--loading";
@@ -208,6 +218,7 @@ function markIntroSpoken(page) {
 }
 
 async function boot() {
+  await injectStylesheet();
   const { container, canvasHost, hologram, grip } = buildDOM();
   setupMoveHandle(container, grip);
 
