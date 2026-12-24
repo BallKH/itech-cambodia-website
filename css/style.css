@@ -904,3 +904,73 @@ section { padding: 96px 0; }
 @media (max-width: 900px) {
   .hero-grid, .grid-3, .grid-4 { gap: 20px; }
 }
+
+/* ==========================================================================
+   Seamless section transitions
+   Sections blend into each other instead of meeting at hard edges.
+   ========================================================================== */
+
+/* 1. Navbar: transparent glass over the dark hero, frosted light once scrolled */
+.navbar:not(.is-scrolled) {
+  background: linear-gradient(180deg, rgba(14,31,61,.55), rgba(14,31,61,0));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.navbar:not(.is-scrolled) .brand-logo { filter: brightness(0) invert(1); }
+.navbar:not(.is-scrolled) .nav-links a { color: rgba(255,255,255,.82); }
+.navbar:not(.is-scrolled) .nav-links a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.navbar:not(.is-scrolled) .nav-links a.active { background: #fff; color: var(--navy-900); }
+.navbar:not(.is-scrolled) .nav-actions .btn-ghost { color: #fff; border-color: rgba(255,255,255,.35); }
+.navbar:not(.is-scrolled) .nav-actions .btn-ghost:hover { border-color: var(--orange-400); color: var(--orange-400); }
+.navbar:not(.is-scrolled) .nav-toggle span { background: #fff; }
+.navbar .brand-logo,
+.navbar .nav-links a,
+.navbar .nav-actions .btn-ghost { transition: filter .25s ease, color .25s ease, background .25s ease, border-color .25s ease; }
+/* Mobile menu open at the top of the page: use the solid light bar */
+body.nav-open .navbar:not(.is-scrolled) { background: rgba(251,249,246,.98); }
+body.nav-open .navbar:not(.is-scrolled) .brand-logo { filter: none; }
+body.nav-open .navbar:not(.is-scrolled) .nav-toggle span { background: var(--navy-900); }
+body.nav-open .navbar:not(.is-scrolled) .nav-links a { color: var(--ink-700); }
+body.nav-open .navbar:not(.is-scrolled) .nav-links a.active { background: var(--navy-900); color: #fff; }
+
+/* 2. Dark hero / page header melts into the cream page below */
+.hero { padding-bottom: 190px; }
+.page-header { padding-bottom: 150px; }
+.hero > .container,
+.page-header > .container { position: relative; z-index: 1; }
+.hero::after,
+.page-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 220px;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(251,249,246,0) 0%,
+    rgba(251,249,246,.08) 20%,
+    rgba(251,249,246,.28) 42%,
+    rgba(251,249,246,.58) 64%,
+    rgba(251,249,246,.86) 84%,
+    var(--cream-50) 100%);
+}
+.pillars { margin-top: -120px; }
+
+/* 3. Alternate cream sections fade in and out instead of starting with a line */
+.bg-alt {
+  background: linear-gradient(180deg,
+    var(--cream-50) 0%,
+    var(--cream-100) 22%,
+    var(--cream-100) 78%,
+    var(--cream-50) 100%);
+}
+
+/* 4. Footer rises out of the page instead of starting with a hard edge */
+.site-footer {
+  padding-top: 200px;
+  background: linear-gradient(180deg,
+    var(--cream-50) 0px,
+    rgba(20,44,82,.35) 60px,
+    var(--navy-800) 140px,
+    var(--navy-900) 220px,
+    var(--navy-900) 100%);
+}
