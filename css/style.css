@@ -28,8 +28,9 @@
   --line-100: #eeebe4;
   --white: #ffffff;
 
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-head: "Poppins", var(--font-body);
+  /* Kantumruy Pro (Latin + Khmer): light for body copy, bold for headings */
+  --font-body: "Kantumruy Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Kantumruy Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -1295,3 +1296,86 @@ section { padding: 96px 0; }
   .hero-grid { grid-template-columns: 1.15fr .85fr; }
   .hero-stats { gap: 30px; flex-wrap: nowrap; }
 }
+
+/* ==========================================================================
+   Typography: Kantumruy Pro — light body, bold headings
+   ========================================================================== */
+body { font-weight: 300; }
+h1, h2, h3, h4 { font-weight: 700; }
+strong, b { font-weight: 700; }
+.btn, .nav-links a, label, .section-tag, .chip, .svc-tab, .hero-stat span { font-weight: 500; }
+.hero-lead, .section-head p { font-weight: 300; }
+
+/* ==========================================================================
+   Theme toggle (top-right of the navbar)
+   ========================================================================== */
+.theme-toggle {
+  flex-shrink: 0;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.06);
+  color: #fff;
+  cursor: pointer;
+  transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
+}
+.theme-toggle:hover { border-color: var(--orange-400); color: var(--orange-400); transform: rotate(-12deg); }
+.theme-toggle:focus-visible { outline: 2px solid var(--orange-400); outline-offset: 2px; }
+.theme-toggle svg { width: 19px; height: 19px; }
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+.navbar.is-scrolled .theme-toggle { width: 38px; height: 38px; }
+
+/* Smooth cross-fade only while the visitor is actually switching */
+.theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after {
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease !important;
+}
+
+/* ==========================================================================
+   Dark mode — light content sections turn deep navy; the blue banners,
+   footer and orange accents stay the same. Logo tiles stay white so every
+   partner/customer logo keeps its true colours.
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --cream-50: #0b1728;   /* page background */
+  --cream-100: #0f1f35;  /* alternate sections */
+  --white: #13263f;      /* cards & panels */
+  --ink-900: #f1f5f9;
+  --ink-700: rgba(226,232,240,.88);
+  --ink-500: #9fb0c6;
+  --line-100: rgba(255,255,255,.07);
+  --line-200: rgba(255,255,255,.12);
+  --shadow-sm: 0 2px 10px rgba(0,0,0,.35);
+  --shadow-md: 0 14px 34px rgba(0,0,0,.45);
+  --shadow-lg: 0 24px 60px rgba(0,0,0,.5);
+}
+[data-theme="dark"] body { background: var(--cream-50); }
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3, [data-theme="dark"] h4 { color: #f1f5f9; }
+[data-theme="dark"] .hero::after,
+[data-theme="dark"] .page-header::after {
+  background: linear-gradient(180deg,
+    rgba(11,23,40,0) 0%, rgba(11,23,40,.1) 20%, rgba(11,23,40,.32) 42%,
+    rgba(11,23,40,.62) 64%, rgba(11,23,40,.88) 84%, var(--cream-50) 100%);
+}
+[data-theme="dark"] .logo-chip,
+[data-theme="dark"] .customer-mark { background: #ffffff; }
+[data-theme="dark"] .logo-chip { border-color: rgba(255,255,255,.18); }
+[data-theme="dark"] .svc-tab { color: var(--ink-700); }
+[data-theme="dark"] .svc-tab.active { background: var(--orange-500); border-color: var(--orange-500); color: #fff; }
+[data-theme="dark"] .field label { color: var(--ink-700); }
+[data-theme="dark"] .field input,
+[data-theme="dark"] .field select,
+[data-theme="dark"] .field textarea { background: #0e1d31; color: var(--ink-900); border-color: var(--line-200); }
+[data-theme="dark"] .field input::placeholder,
+[data-theme="dark"] .field textarea::placeholder { color: #7f91a8; }
+[data-theme="dark"] .btn-ghost { color: #fff; border-color: rgba(255,255,255,.3); }
+[data-theme="dark"] .btn-ghost:hover { color: var(--orange-400); border-color: var(--orange-400); }
+[data-theme="dark"] .btn-navy { background: #fff; color: var(--navy-900); }
+[data-theme="dark"] .btn-navy:hover { color: var(--orange-600); }
+[data-theme="dark"] .lifecycle .process-step { background: rgba(19,38,63,.92); }
+[data-theme="dark"] .section-tag { color: var(--orange-400); background: rgba(243,106,31,.14); }
+[data-theme="dark"] .chip { color: var(--ink-700); }
+[data-theme="dark"] .icon-tile { background: linear-gradient(135deg, rgba(243,106,31,.2), rgba(110,170,235,.1)); color: var(--orange-400); }
