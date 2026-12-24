@@ -101,8 +101,18 @@
         n = Math.round((effect === "storm" ? 170 : 110) * area);
         for (var i = 0; i < n; i++) items.push({ x: rand(0, W), y: rand(-H, H), l: rand(10, 22), v: rand(9, 15), a: rand(0.18, 0.42) });
       } else if (effect === "snow") {
-        n = Math.round(90 * area);
-        for (var j = 0; j < n; j++) items.push({ x: rand(0, W), y: rand(-H, H), r: rand(1, 3.4), v: rand(0.35, 1.1), s: rand(0, 6.28), sw: rand(0.4, 1.2), a: rand(0.55, 0.95) });
+        // depth mix: many tiny distant specks, some small crystals, a few
+        // larger close-up ❄ flakes (bigger = closer = a bit faster/brighter)
+        n = Math.round(110 * area);
+        for (var j = 0; j < n; j++) {
+          var roll = Math.random(), f;
+          if (roll < 0.55) f = { kind: 0, size: rand(0.8, 1.7), v: rand(0.25, 0.55), a: rand(0.35, 0.7) };
+          else if (roll < 0.85) f = { kind: 1, size: rand(5, 8), v: rand(0.5, 0.85), a: rand(0.6, 0.85) };
+          else f = { kind: 2, size: rand(11, 17), v: rand(0.8, 1.2), a: rand(0.75, 0.95) };
+          f.x = rand(0, W); f.y = rand(-H, H); f.s = rand(0, 6.28); f.sw = rand(0.3, 1.1);
+          f.rot = rand(0, 6.28); f.spin = rand(-0.012, 0.012);
+          items.push(f);
+        }
       } else if (effect === "cloudy") {
         for (var k = 0; k < 6; k++) items.push({ x: rand(-0.2, 1) * W, y: rand(0.05, 0.55) * H, r: rand(0.16, 0.3) * Math.max(W, 700), v: rand(0.1, 0.25), a: rand(0.16, 0.26) });
       } else if (effect === "fog") {
@@ -128,6 +138,36 @@
       ctx.beginPath();
       ctx.ellipse(x, y, r, r * 0.45, 0, 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    // Six-armed ❄ crystal, pre-rendered once per size bucket and reused
+    var flakeSprites = {};
+    function flakeSprite(px) {
+      var key = Math.round(px);
+      if (flakeSprites[key]) return flakeSprites[key];
+      var S = Math.ceil(key * 2.4 * DPR), c = document.createElement("canvas");
+      c.width = c.height = S;
+      var g = c.getContext("2d"), R = S * 0.4, cx = S / 2;
+      g.translate(cx, cx);
+      g.strokeStyle = "#ffffff";
+      g.lineCap = "round";
+      g.lineWidth = Math.max(1, S / 16);
+      g.shadowColor = "rgba(200,225,255,0.9)";
+      g.shadowBlur = S / 8;
+      for (var arm = 0; arm < 6; arm++) {
+        g.beginPath();
+        g.moveTo(0, 0); g.lineTo(0, -R); // main arm
+        [0.45, 0.72].forEach(function (t, k) { // two pairs of side branches
+          var bl = R * (k ? 0.22 : 0.3);
+          g.moveTo(0, -R * t); g.lineTo(-bl * 0.8, -R * t - bl * 0.75);
+          g.moveTo(0, -R * t); g.lineTo(bl * 0.8, -R * t - bl * 0.75);
+        });
+        g.stroke();
+        g.rotate(Math.PI / 3);
+      }
+      g.beginPath(); g.arc(0, 0, g.lineWidth * 1.1, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill();
+      flakeSprites[key] = c;
+      return c;
     }
 
     function makeBolt() {
@@ -197,11 +237,21 @@
       } else if (effect === "snow") {
         for (var s = 0; s < items.length; s++) {
           var f = items[s];
-          f.y += f.v * dt; f.s += 0.012 * dt; f.x += Math.sin(f.s) * f.sw * 0.35 * dt;
-          if (f.y > H + 5) { f.y = rand(-20, -5); f.x = rand(0, W); }
-          ctx.fillStyle = "rgba(255,255,255," + f.a + ")";
-          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+          f.y += f.v * dt; f.s += 0.012 * dt; f.x += Math.sin(f.s) * f.sw * 0.35 * dt; f.rot += f.spin * dt;
+          if (f.y > H + 20) { f.y = rand(-30, -8); f.x = rand(0, W); }
+          ctx.globalAlpha = f.a;
+          if (f.kind === 0) {
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2); ctx.fill();
+          } else {
+            var img = flakeSprite(f.size), d2 = f.size * 2.4;
+            ctx.save();
+            ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+            ctx.drawImage(img, -d2 / 2, -d2 / 2, d2, d2);
+            ctx.restore();
+          }
         }
+        ctx.globalAlpha = 1;
       } else if (effect === "cloudy" || effect === "fog") {
         var color = effect === "fog" ? "225,232,242" : "235,242,252";
         for (var c = 0; c < items.length; c++) {
