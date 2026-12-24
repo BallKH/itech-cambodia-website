@@ -1448,3 +1448,14 @@ strong, b, .hero-stat b { font-weight: 700; }
   pointer-events: none;
   z-index: 0;
 }
+
+/* Menu + footer headings: bolder and crisper */
+.navbar .nav-links a { font-weight: 600; color: #fff; letter-spacing: .01em; }
+.navbar .nav-links a.active { color: var(--navy-900); }
+.navbar .nav-links a:hover { color: var(--orange-400); }
+.footer-col h4 {
+  font-weight: 700;
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: .1em;
+}
