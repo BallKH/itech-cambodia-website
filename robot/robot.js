@@ -192,6 +192,21 @@ function currentPageKey() {
   return !file || file === "index" ? "home" : file;
 }
 
+/** Records that `page` has introduced itself this session. Returns true only
+ * the first time (i.e. when the intro should play). Storage blocked -> true. */
+function markIntroSpoken(page) {
+  try {
+    const key = CONFIG.session.introsKey;
+    const spoken = JSON.parse(sessionStorage.getItem(key) || "[]");
+    if (spoken.includes(page)) return false;
+    spoken.push(page);
+    sessionStorage.setItem(key, JSON.stringify(spoken));
+  } catch {
+    /* private mode etc. — just play it */
+  }
+  return true;
+}
+
 async function boot() {
   const { container, canvasHost, hologram, grip } = buildDOM();
   setupMoveHandle(container, grip);
@@ -201,7 +216,11 @@ async function boot() {
   // by a slow connection. Scrolling through sections stays quiet.
   const speaker = createSpeech(container);
   const pageIntro = CONFIG.pageMessages[currentPageKey()] || CONFIG.pageMessages.home;
-  setTimeout(() => speaker.say(pageIntro, CONFIG.timing.pageIntroHideMs), CONFIG.timing.greetingDelayMs);
+  // Each page introduces itself once per visit (browser session) — coming
+  // back to Home again later in the same visit stays quiet.
+  if (markIntroSpoken(currentPageKey())) {
+    setTimeout(() => speaker.say(pageIntro, CONFIG.timing.pageIntroHideMs), CONFIG.timing.greetingDelayMs);
+  }
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(CONFIG.camera.fovDeg, 1, 0.05, 20);

@@ -11,8 +11,12 @@
   --orange-600: #e8570f;
   --orange-500: #f36a1f;
   --orange-400: #ff8a3d;
-  --cream-100: #f7f3ee;
-  --cream-50: #fbf9f6;
+  /* Cement palette: airy concrete page background, with alternate sections
+     washed lightly toward warm olive-grey cement (#A5A391). The --cream-*
+     names are kept so every existing rule picks the new colors up. */
+  --cement: #a5a391;
+  --cream-100: #e6e5de;
+  --cream-50: #f2f2f2;
   --ink-900: #14171f;
   --ink-700: #3c4250;
   --ink-500: #6b7180;
@@ -112,9 +116,58 @@ section { padding: 96px 0; }
 .section-head p { color: var(--ink-500); font-size: 17px; }
 
 .bg-alt { background: var(--cream-100); }
+/* Dark band that rises out of the page and sinks back into it: eased,
+   blue-tinted stops over the page color at both edges (the same recipe as
+   the footer), so there's no hard line and no milky grey band. */
 .bg-navy {
-  background: linear-gradient(160deg, var(--navy-900), var(--navy-700));
+  padding: 180px 0;
   color: rgba(255,255,255,.86);
+  background-color: var(--cream-50);
+  background-image:
+    radial-gradient(900px 260px at 50% 50%, rgba(38,73,127,.35), transparent 70%),
+    linear-gradient(180deg,
+      rgba(38,73,127,0)    0px,
+      rgba(38,73,127,.04) 14px,
+      rgba(38,73,127,.12) 30px,
+      rgba(33,66,116,.26) 46px,
+      rgba(28,58,104,.46) 62px,
+      rgba(22,48,90,.68)  78px,
+      rgba(20,44,82,.86)  94px,
+      rgba(20,44,82,.96) 110px,
+      var(--navy-800)    124px,
+      var(--navy-900)    50%,
+      var(--navy-800)    calc(100% - 124px),
+      rgba(20,44,82,.96) calc(100% - 110px),
+      rgba(20,44,82,.86) calc(100% - 94px),
+      rgba(22,48,90,.68) calc(100% - 78px),
+      rgba(28,58,104,.46) calc(100% - 62px),
+      rgba(33,66,116,.26) calc(100% - 46px),
+      rgba(38,73,127,.12) calc(100% - 30px),
+      rgba(38,73,127,.04) calc(100% - 14px),
+      rgba(38,73,127,0)  100%);
+}
+/* A dark band directly above the footer flows straight into it instead of
+   fading out and back in (which left a light strip between two dark areas). */
+.bg-navy:has(+ .site-footer) {
+  padding-bottom: 110px;
+  background-image:
+    radial-gradient(900px 260px at 50% 50%, rgba(38,73,127,.35), transparent 70%),
+    linear-gradient(180deg,
+      rgba(38,73,127,0)    0px,
+      rgba(38,73,127,.04) 14px,
+      rgba(38,73,127,.12) 30px,
+      rgba(33,66,116,.26) 46px,
+      rgba(28,58,104,.46) 62px,
+      rgba(22,48,90,.68)  78px,
+      rgba(20,44,82,.86)  94px,
+      rgba(20,44,82,.96) 110px,
+      var(--navy-800)    124px,
+      var(--navy-900)    100%);
+}
+.bg-navy + .site-footer {
+  padding-top: 40px;
+  background-image: none;
+  background-color: var(--navy-900);
 }
 .bg-navy h1, .bg-navy h2, .bg-navy h3, .bg-navy h4 { color: #fff; }
 
@@ -167,13 +220,13 @@ section { padding: 96px 0; }
   height: var(--nav-h);
   display: flex;
   align-items: center;
-  background: rgba(251, 249, 246, .82);
+  background: rgba(242, 242, 242, .82);
   backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid transparent;
   transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 .navbar.is-scrolled {
-  background: rgba(251, 249, 246, .96);
+  background: rgba(242, 242, 242, .96);
   border-color: var(--line-200);
   box-shadow: var(--shadow-sm);
 }
@@ -1001,11 +1054,11 @@ section { padding: 96px 0; }
   height: 220px;
   pointer-events: none;
   background: linear-gradient(180deg,
-    rgba(251,249,246,0) 0%,
-    rgba(251,249,246,.08) 20%,
-    rgba(251,249,246,.28) 42%,
-    rgba(251,249,246,.58) 64%,
-    rgba(251,249,246,.86) 84%,
+    rgba(242,242,242,0) 0%,
+    rgba(242,242,242,.08) 20%,
+    rgba(242,242,242,.28) 42%,
+    rgba(242,242,242,.58) 64%,
+    rgba(242,242,242,.86) 84%,
     var(--cream-50) 100%);
 }
 .pillars { margin-top: -120px; }

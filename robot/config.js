@@ -243,6 +243,12 @@ export const CONFIG = {
   },
   ctaSelectors: ".btn-primary",
 
+  // sessionStorage key listing pages that already played their intro this
+  // visit, so each page introduces itself only once per session.
+  session: {
+    introsKey: "itech-robot-intros",
+  },
+
   a11y: {
     label: "iTech Cambodia AI assistant mascot. Press Enter to greet.",
   },
