@@ -1417,3 +1417,21 @@ strong, b, .hero-stat b { font-weight: 700; }
 :root:not([data-theme="dark"]) .pillar-card p,
 :root:not([data-theme="dark"]) .solution-card p,
 :root:not([data-theme="dark"]) .process-step p { color: #434a59; }
+
+/* Vignette fades in softly instead of starting at a hard edge (which showed
+   as a horizontal line at the left/right of the footer and Thank You band) */
+.site-footer::after, .bg-navy + .site-footer::after {
+  top: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 70px, #000 260px);
+  mask-image: linear-gradient(180deg, transparent 0, transparent 70px, #000 260px);
+}
+.bg-navy::after {
+  top: 0; bottom: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 70px, #000 240px, #000 calc(100% - 240px), transparent calc(100% - 70px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, transparent 70px, #000 240px, #000 calc(100% - 240px), transparent calc(100% - 70px), transparent 100%);
+}
+.bg-navy:has(+ .site-footer)::after {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 70px, #000 240px);
+  mask-image: linear-gradient(180deg, transparent 0, transparent 70px, #000 240px);
+}
+.bg-navy + .site-footer::after { -webkit-mask-image: none; mask-image: none; }
